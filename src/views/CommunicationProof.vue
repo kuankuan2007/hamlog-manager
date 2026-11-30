@@ -101,10 +101,10 @@
           </div>
         </div>
 
-        <section v-if="printData.length" class="selected-logs">
-          <h3>已选 {{ printData.length }} 条</h3>
+        <section v-if="sortedPrintData.length" class="selected-logs">
+          <h3>已选 {{ sortedPrintData.length }} 条</h3>
           <ul>
-            <li v-for="record in printData" :key="record.id">
+            <li v-for="record in sortedPrintData" :key="record.id">
               <span
                 >{{ record.callsign }} · {{ record.time }} ·
                 {{ record.frequency.toFixed(3) }} MHz</span
@@ -118,61 +118,80 @@
     </div>
 
     <article class="document">
-      <header class="header">
-        <div class="header-content">中华人民共和国业余无线电台 {{ selfInfoData.callsign }}</div>
-        <hr />
-      </header>
       <h1>通联证明</h1>
-      <p class="recipient">致{{ args.recipientOrganization }}：</p>
+      <p v-if="args.recipientOrganization" class="recipient">
+        致{{ args.recipientOrganization }}：
+      </p>
       <div class="proof-content">
-        <p class="content">
-          兹证明，本台（呼号：{{ selfInfoData.callsign }}）与{{
-            args.recipientName
-          }}相关业余无线电台的通联记录如下：
-        </p>
+        <p class="content">现就本台与{{ args.recipientName }}之间的业余无线电通联情况证明如下：</p>
 
-        <table v-if="printData.length > 0">
-          <thead>
-            <tr>
-              <th rowspan="2">序号</th>
-              <th rowspan="2">通联时间（UTC）</th>
-              <th rowspan="2">对方呼号</th>
-              <th rowspan="2">频率（MHz）</th>
-              <th rowspan="2">模式</th>
-              <th colspan="2">信号报告</th>
-            </tr>
-            <tr>
-              <th>收</th>
-              <th>发</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(record, index) in printData" :key="record.id">
-              <td>{{ index + 1 }}</td>
-              <td>{{ record.time }}</td>
-              <td>{{ record.callsign }}</td>
-              <td>{{ record.frequency.toFixed(3) }}</td>
-              <td>{{ record.mode }}</td>
-              <td>{{ record.rxReport }}</td>
-              <td>{{ record.txReport }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <h2 class="section-title level-one">一、通联记录</h2>
+        <h3 class="section-title level-two">（一）记录明细</h3>
+        <template v-if="printData.length > 0">
+          <table>
+            <thead>
+              <tr>
+                <th rowspan="2">序号</th>
+                <th rowspan="2">通联时间</th>
+                <th rowspan="2">对方呼号</th>
+                <th rowspan="2">频率</th>
+                <th rowspan="2">模式</th>
+                <th colspan="2">信号报告</th>
+                <th rowspan="2">编号</th>
+              </tr>
+              <tr>
+                <th>收</th>
+                <th>发</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="(record, index) in sortedPrintData" :key="record.id">
+                <td>{{ index + 1 }}</td>
+                <td>{{ record.time }}</td>
+                <td>{{ record.callsign }}</td>
+                <td>{{ record.frequency.toFixed(3) }} MHz</td>
+                <td>{{ record.mode }}</td>
+                <td>{{ record.rxReport }}</td>
+                <td>{{ record.txReport }}</td>
+                <td>{{ record.id }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="content">
+            以上共
+            {{ printData.length }} 条记录。
+          </p>
+          <h3 class="section-title level-two">（二）记录说明</h3>
+          <p class="content level-three">1. “通联时间”使用国际协调时（UTC）。</p>
+          <p class="content level-three">
+            2. “信号报告”中的“收”、“发”分别指本台接收到和发送出的信号报告。
+          </p>
+          <p class="content level-three">
+            3. “编号”为本台日志中该条记录的标识，供检索、核对原始记录时使用。
+          </p>
+          <h3 class="section-title level-two">（三）记录来源</h3>
+          <p class="content">
+            上述记录均摘自本台业余无线电台日志。本台依照《业余无线电台管理办法》第三十六条的规定，如实记录通信时间、通信频率、通信模式和通信对象，并将日志保存两年以上。
+          </p>
+
+          <h2 class="section-title level-one">二、证明结论</h2>
+          <p class="content">
+            经核对，上述记录均依据本台日志如实摘录，与本台日志记载一致；本台确认其属实，并对其真实性负责。
+          </p>
+          <p class="content">原始日志由本台保存，如需核对，本台愿予协助。</p>
+          <p class="content closing">特此证明。</p>
+        </template>
+        <p v-else-if="printLoading" class="loading" role="status" aria-live="polite">
+          <span class="loading-indicator" aria-hidden="true"></span>
+          正在加载已选通联记录…
+        </p>
         <p v-else-if="!error" class="empty">请在页面上方搜索并选择通联记录。</p>
-        <p class="content">
-          根据《业余无线电台管理办办法》第三十六条之规定，我台将如实记录并保留上述通联记录并保留2年以上，以备查验。
-        </p>
-        <p class="content">
-          我台对与{{
-            args.recipientName
-          }}的通联表示诚挚的感谢，并期待未来能有更多的合作与交流的机会。
-        </p>
-        <p class="content">特此证明。</p>
       </div>
 
-      <div class="issuer">
-        <p>{{ selfInfoData.communicationProofIssuer }}</p>
-        <p>{{ issueDate }}</p>
+      <div class="signature">
+        <p class="certifier">出具人：{{ selfInfoData.communicationProofIssuer }}</p>
+        <p>中国业余无线电台 {{ selfInfoData.callsign }}</p>
+        <p class="date">{{ issueDate }}</p>
       </div>
     </article>
   </div>
@@ -193,11 +212,15 @@ import { getURLArgs } from '@/scripts/urlArgs';
 const args = getURLArgs({
   ids: { type: 'array' },
   recipientOrganization: { type: 'string' },
-  recipientName: { type: 'choice', values: ['贵单位', '您'], default: '贵单位' },
+  recipientName: { type: 'choice', values: ['友台', '您', '贵单位'], default: '友台' },
   search: { type: 'string' },
 });
 const printData = ref<CommunicationLog[]>([]);
+const sortedPrintData = computed(() =>
+  printData.value.toSorted((a, b) => a.sequenceNumber - b.sequenceNumber)
+);
 const error = ref('');
+const printLoading = ref(false);
 const searchResults = ref<CommunicationLogSearchResult[]>([]);
 const searchError = ref('');
 const searchLoading = ref(false);
@@ -205,7 +228,7 @@ const hasSearched = ref(false);
 const logsByCallsign = ref<Record<string, CommunicationLog[]>>({});
 const searchPopover = useTemplateRef<HTMLDivElement>('searchPopover');
 
-const recipientNameList = ['贵单位', '您'] as const;
+const recipientNameList = ['您', '贵单位', '友台'] as const;
 
 let requestVersion = 0;
 let searchController: AbortController | undefined;
@@ -222,6 +245,7 @@ watch(
     const currentVersion = ++requestVersion;
     printData.value = [];
     error.value = '';
+    printLoading.value = Boolean(value);
 
     if (!value) {
       return;
@@ -234,6 +258,7 @@ watch(
       ids.some((id) => !Number.isSafeInteger(id) || id <= 0)
     ) {
       error.value = '参数 ids 格式无效，请使用正整数 ID 并以英文逗号分隔。';
+      printLoading.value = false;
       return;
     }
 
@@ -252,6 +277,8 @@ watch(
     } catch (loadError) {
       if (currentVersion !== requestVersion) return;
       error.value = loadError instanceof Error ? loadError.message : String(loadError);
+    } finally {
+      if (currentVersion === requestVersion) printLoading.value = false;
     }
   },
   { immediate: true }
@@ -332,12 +359,17 @@ function removeRecord(id: number): void {
   args.ids = args.ids.filter((selectedId) => selectedId !== String(id));
 }
 
-function printProof(): void {
+async function printProof(): Promise<void> {
+  await document.fonts.ready;
   window.print();
 }
 </script>
 
 <style scoped lang="scss">
+@use '@/assets/fonts/font-defines.scss' as fonts;
+
+$document-line: 28.8pt;
+
 @page {
   size: A4;
   margin: 3.7cm 2.6cm 3.5cm 2.8cm;
@@ -522,61 +554,79 @@ function printProof(): void {
   margin: 0 auto;
   padding: 3.7cm 2.6cm 3.5cm 2.8cm;
   border: 1px solid;
-  font-family: '仿宋_GB2312', 'FangSong', '仿宋', serif;
+  font-family: fonts.$font-document-fangsong;
   font-size: 16pt;
-  line-height: 28pt;
+  line-height: $document-line;
 
   @include theme.use {
     color: theme.get('color');
     border-color: theme.get('color');
   }
-  .header {
-    .header-content {
-      text-align: center;
-      font-family: '方正小标宋简体', 'FZXiaoBiaoSong-B05S', '华文中宋', serif;
-      font-size: 1em;
-    }
-    hr {
-      margin: 0.2em 3em;
-    }
-  }
 
   h1 {
-    margin: 0 0 28pt;
+    margin: ($document-line * 2) 0 $document-line;
     text-align: center;
-    font-family: '方正小标宋简体', 'FZXiaoBiaoSong-B05S', '华文中宋', serif;
+    font-family: fonts.$font-document-xiaobiaosong;
     font-size: 22pt;
     font-weight: 400;
-    line-height: 1.4;
+    line-height: $document-line;
+  }
+
+  .recipient {
+    text-indent: 0;
   }
 
   p {
     margin: 0;
   }
 
-  .introduction,
   .content {
     text-indent: 2em;
   }
-  .proof-content {
-    margin-left: 0.8em;
+
+  .nowrap {
+    white-space: nowrap;
   }
+
+  .section-title {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 400;
+    text-indent: 0;
+  }
+
+  .level-one {
+    font-family: fonts.$font-document-heiti;
+  }
+
+  .level-two {
+    font-family: fonts.$font-document-kaiti;
+  }
+
+  .level-three {
+    font-family: fonts.$font-document-fangsong;
+  }
+
   table {
     width: 100%;
     margin: 14pt 0;
     border-collapse: collapse;
-    font-family: '仿宋_GB2312', 'FangSong', '仿宋', serif;
-    font-size: 14pt;
-    line-height: 1.5;
+    font-family: fonts.$font-document-fangsong;
+    font-size: 12pt;
+    line-height: 22pt;
 
     th,
     td {
-      padding: 5pt 3pt;
+      padding: 0 2pt;
       @include theme.use {
         border-color: theme.get('color');
       }
       text-align: center;
       font-weight: 400;
+    }
+
+    th {
+      white-space: nowrap;
     }
 
     tr {
@@ -593,14 +643,47 @@ function printProof(): void {
     }
   }
 
-  .closing {
-    margin-top: 18pt;
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    border: 1px solid;
+    @include theme.use {
+      border-color: theme.mix('color', 'background', 50%);
+      color: theme.get('color');
+    }
   }
 
-  .issuer {
-    margin-top: 4em;
-    margin-right: 1em;
+  .loading-indicator {
+    width: 0.8em;
+    height: 0.8em;
+    border: 0.12em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: proof-loading-spin 0.8s linear infinite;
+  }
+
+  .signature {
+    margin-top: $document-line;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: 2em;
     text-align: right;
+
+    .certifier {
+      margin-bottom: $document-line;
+    }
+
+    .date {
+      text-align: right;
+    }
+  }
+}
+
+@keyframes proof-loading-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -621,6 +704,28 @@ function printProof(): void {
     margin: 0;
     padding: 0;
     border: none;
+  }
+
+  html[data-theme] .document {
+    color: #000;
+  }
+
+  .document h2,
+  .document h3 {
+    break-after: avoid;
+  }
+
+  .document table thead {
+    display: table-header-group;
+  }
+
+  .document table tr {
+    break-inside: avoid;
+  }
+
+  .document .signature {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 

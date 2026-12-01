@@ -115,7 +115,7 @@ erDiagram
 | `note` | TEXT | 是 | 备注；当前 API 未公开 |
 | `confirmed_at` | TEXT | 是 | 对方确认日期；由版本迁移补充 |
 | `status` | TEXT | 是 | 发件状态；仅可为 `received`、`returned`、`not_received` 或 `NULL`，默认 `NULL` |
-| `tracking_number` | TEXT | 是 | 物流单号，默认 `NULL` |
+| `tracking_number` | TEXT | 是 | 物流单号，默认 `NULL`；写入前去除首尾空白，空值保存为 `NULL` |
 
 ### `qsl_receives`
 

@@ -435,11 +435,12 @@ export const email: SmtpConfig = {
 ```json
 {
   "callsign": "JA1ABC",
-  "sentAt": "2026-08-17"
+  "sentAt": "2026-08-17",
+  "trackingNumber": "AB123456789CN"
 }
 ```
 
-新增记录的 `confirmedAt`、`status` 和 `trackingNumber` 均为 `null`，并关联同呼号中尚无发件记录的通联。当前新增接口不接收状态或物流单号。
+`trackingNumber` 可选；服务端会去除首尾空白，缺省或空白值保存为 `null`。新记录的 `confirmedAt` 和 `status` 为 `null`，并关联同呼号中尚无发件记录的通联。新增接口不接收确认日期或状态。
 
 ### 新增 QSL 收件
 

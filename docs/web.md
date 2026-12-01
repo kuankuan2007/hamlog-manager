@@ -13,7 +13,7 @@ Web 客户端位于 `src/`，使用 Vue 3、Vue Router、Vite 和 Sass。入口 
 | `/address-list` | `AddressList` | 浏览全部地址 |
 | `/new-address?callsign={callsign}` | `NewAddress` | 填写并提交 QSL 邮寄地址，支持预填呼号 |
 | `/edit-address?callsign={callsign}` | `EditAddress` | 按呼号载入已有地址编辑，无记录时转为新建 |
-| `/address-print` | `AddressPrint` | 筛选待寄 QSL 的呼号、批量读取地址并打印 |
+| `/address-print?callsigns={callsigns}` | `AddressPrint` | 按 URL 中的呼号列表批量读取地址并打印 |
 | `/new-qsl-send` | `NewQSLSend` | 填写并提交 QSL 发件记录 |
 | `/new-qsl-receive` | `NewQSLReceive` | 填写并提交 QSL 收件记录 |
 | `/confirm-qsl-send?id={id}` | `ConfirmQSLSend` | 按 ID 确认 QSL 发件并更新状态 |
@@ -27,9 +27,7 @@ Web 客户端位于 `src/`，使用 Vue 3、Vue Router、Vite 和 Sass。入口 
 
 ## 页面行为
 
-页面通过 `src/scripts/url/` 的 `getURLArgs()` 管理可编辑状态，`getURLArgs()` 必须在组件 setup 作用域调用；支持 `string`、`array`、`number`、`choice` 及自定义 `Field`，日期字段严格校验格式。每个字段可单独设置 `readonly: true`，只限制该调用者的字段，包括数组的原地修改；其他调用者仍可修改同名参数。多个调用者共享原始 query，各自按配置解析。数组合并重复参数和逗号分隔值并去重，缺失参数才使用默认值；空数组以空参数保存。默认值仅在读取时使用，不自动写入 URL。
-
-公共 URL 服务同步预期地址与 Vue Router；字段和数组修改立即对消费者可见，同一轮写入合并为一次 `replace`。外部导航或导航失败时以 Router 已确认的地址恢复状态；未管理的 query 参数和 hash 保留。应用内导航应使用 Router 或 URL 服务，直接调用浏览器 `history.pushState` / `replaceState` 不会通知 Router。hash 指令按目标 ID 管理聚焦或高亮；同名目标由后注册者接管并发出警告。
+Query 字段、公共 URL 服务、页面 query key、hash 锚点与其生命周期由 `src/scripts/url/` 统一管理；完整解析规则和页面锚点表见 [URL 状态与导航](url.md)。表单/筛选的 URL 值通过同一 Router 服务同步；hash focus 与 active 行为可直接书签或从列表操作链接定位。
 
 ### 首页
 
@@ -45,19 +43,19 @@ Web 客户端位于 `src/`，使用 Vue 3、Vue Router、Vite 和 Sass。入口 
 
 ### 新通联
 
-表单默认使用当前 UTC 时间标签。呼号、时间、时区、频率、信号报告、模式和摘要均保存在 URL 中。当前 UI 中模式类型和输入组件仅提供 `FM`、`AM`、`CW`，但服务端共享 Schema 接受任意非空模式字符串。输入组件还包括频率、信号报告、时间和时区处理。
+表单默认使用当前 UTC 时间标签。呼号、UTC 时间、输入时区偏移、频率、信号报告、模式和摘要均保存在 URL 中。日期时间输入框按所选时区偏移显示；更改偏移时会换算 UTC 时间标签，可能跨日。当前 UI 只提供 `FM`、`AM`、`CW`，服务端共享 Schema 接受任意非空模式字符串。
 
 ### 新增 QSL 收发记录
 
-`NewQSLSend` 和 `NewQSLReceive` 分别提交 QSL 发件与收件记录，日期默认使用当前 UTC 日期。呼号、日期及发件快递单号均保存在 URL 中，并在提交前使用共享 Schema 进行浏览器端校验。
+`NewQSLSend` 和 `NewQSLReceive` 分别提交 QSL 发件与收件记录，日期默认使用当前 UTC 日期。呼号、日期及发件快递单号均保存在 URL 中；发件快递单号可选，空白值不会提交。两种表单在提交前使用共享 Schema 进行浏览器端校验。
 
-`ConfirmQSLSend` 通过 `?id={id}` 加载唯一一条 QSL 发件记录，可将状态设为“已收到”“已退回”或“未收到”。状态与确认日期保存在 URL 中；没有 URL 值时，有记录的确认值优先，否则确认日期默认使用当前 UTC 日期。
+`ConfirmQSLSend` 通过 `?id={id}` 加载唯一一条 QSL 发件记录，可将状态设为“已收到”“已退回”或“未收到”。状态与确认日期保存在 URL 中；没有 URL 值时，状态优先采用记录现有状态，否则默认为“已收到”；确认日期优先采用记录现有日期，否则默认为当前 UTC 日期。
 
-`QslManager` 并行加载全部 QSL 发件与收件记录并显示公开 ID。每条发件记录提供按 ID 确认或更新的快捷链接。
+`QslManager` 加载全部 QSL 发件与收件记录并显示公开 ID，每条发件记录提供按 ID 确认或更新的快捷链接。“未发送 QSL”列表包括有地址且尚未关联发件记录的最新通联（每个呼号一条），并补入最新发件状态为“已退回”或“未收到”的呼号通联。该页通过呼号列表链接打开 `AddressPrint`。
 
 ### 地址打印
 
-页面先查询“未发送 QSL、已有地址、按呼号去重”的通联列表，再按呼号批量获取地址，用于打印寄送信息。该页面依赖分页接口的当前页数据，默认请求参数应与待打印规模一并考虑。
+`AddressPrint` 不自行筛选通联或 QSL 状态，只读取 `?callsigns=呼号1,呼号2` 并按列表批量查询地址。呼号列表可由 `AddressList` 的勾选项或 `QslManager` 的待寄列表提供；没有呼号时显示暂无地址。打印内容包含收件地址和配置中的本人寄件信息。
 
 ### 地址管理
 
@@ -69,7 +67,7 @@ Web 客户端位于 `src/`，使用 Vue 3、Vue Router、Vite 和 Sass。入口 
 
 ### 准备邮件
 
-`EmailPrepare` 按且仅按一个查询参数生成邮件稿，参数缺失或多于一个时报错：
+`EmailPrepare` 按且仅按一个有效查询参数生成邮件稿，参数缺失、多于一个或对应记录不存在时报错：
 
 - `?qslSendId={id}`：QSL 寄出邮件，标题“您的QSL卡片已寄出”，正文含寄出日期和可选快递单号；
 - `?qslReceiveId={id}`：QSL 收妥邮件，标题“您的QSL卡片已收妥”，正文含收妥日期和最近一次寄出日期；
@@ -81,7 +79,9 @@ Web 客户端位于 `src/`，使用 Vue 3、Vue Router、Vite 和 Sass。入口 
 
 ### 发送邮件
 
-`SendEmail` 仅在 URL 中保存 `email-content-id`，标题、正文和收件人等草稿内容按 ID 保存在当前标签页的 `sessionStorage`，不同标签页互不覆盖。旧格式 URL 可导入，并在加载时移除邮件参数；已载入的旧 URL 仍可能出现在服务器日志或历史记录中。草稿无法跨浏览器或在来源页关闭后通过链接恢复，标签页关闭后也不会持久保存。每次加载草稿时抄送前置 `<CC_SELF>` 和配置的默认抄送，主动删除仅在当前页面生效，刷新后恢复。收件人、抄送、密送均使用 `InputEmailList`：含 `@` 的值按邮箱处理并反查呼号，其余值按呼号查询缓存邮箱（“刷新”按钮触发实时查询并在失败时回退缓存；当实时查询判定 QRZ 登录失效且未解析到邮箱时，状态文字显示“登录已过期”而非“未找到缓存邮箱”），未命中项红色加粗显示并阻止发送，列表按解析出的邮箱去重。预览调用邮件预览接口并在 iframe 中渲染 HTML；发送前校验标题、正文非空且无解析中或未解析项。
+`EmailPrepare` 生成的发送链接只包含 `email-content-id`，草稿经同源 `BroadcastChannel` 从来源标签交接到发送标签；发送页加载后在该标签自己的 `sessionStorage` 保存草稿。来源页需要保持打开，直到发送页完成加载；已加载的发送页可在同一标签刷新恢复草稿，但关闭该标签后草稿不持久保存。旧格式 URL 可导入，并在加载时移除邮件参数。每次载入草稿时，抄送会合并 `<CC_SELF>`、配置的默认抄送和草稿抄送并去重；用户移除默认项仅对当前草稿有效，重新载入时会再次加入。
+
+收件人、抄送、密送均使用 `InputEmailList`：含 `@` 的值按邮箱处理并反查呼号，其余值按呼号使用缓存邮箱（“刷新”触发 `fallback` 查询，即实时查询失败时回退缓存）。未解析的呼号会红色加粗并阻止发送；语法为邮箱的地址即使邮箱反查不到呼号，仍作为可发送地址。各列表按解析出的邮箱去重。发送前检查标题、正文非空，呼号查询不在进行中，且 To 至少有一个解析邮箱。预览调用邮件预览接口并在 iframe 中渲染 HTML。
 
 ## 前端 API 层
 

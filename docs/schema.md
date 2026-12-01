@@ -122,13 +122,12 @@ HTTP 响应使用 `ServerResponse<T>`：
 
 | 模型 | 字段 | 日期字段 |
 | --- | --- | --- |
-| `CreateQSLSendInput` | `callsign`, `sentAt` | `sentAt` |
+| `CreateQSLSendInput` | `callsign`, `sentAt`, 可选 `trackingNumber` | `sentAt` |
 | `CreateQSLReceiveInput` | `callsign`, `receivedAt` | `receivedAt` |
 | `ConfirmQSLSendInput` | `id`, `confirmedAt`, `status` | `confirmedAt` |
 
-呼号必须为非空字符串，日期字段必须是有效的 `YYYY-MM-DD`。
+呼号必须为非空字符串，日期字段必须是有效的 `YYYY-MM-DD`。`CreateQSLSendInput.trackingNumber` 为可选字符串；服务端去除首尾空白后写入，缺省或空白值保存为 `null`。
 确认发件时，`id` 必须是正整数，`status` 必须为 `received`、`returned` 或 `not_received`。
-新增发件接口不接收状态和物流单号；新记录的 `status` 与 `trackingNumber` 均默认为 `null`。
 
 ## 日期校验
 

@@ -103,7 +103,8 @@ export function createURLParts(url: Ref<string>): URLParts {
 export function createSearchView(url: Ref<string>): SearchValues {
   const arrays = new Map<string, string[]>();
   const target = reactive(Object.create(null) as SearchValues);
-  const read = () => parseSearch(new URL(url.value).search);
+  const values = computed(() => parseSearch(new URL(url.value).search));
+  const read = () => values.value;
   const write = (key: string, value: string[] | undefined) => {
     const next = new URL(url.value);
     updateSearchKey(next, key, value);

@@ -10,8 +10,13 @@ const { createField, parseURLArgs, serializeURLArgs } = await jiti.import(
   '../src/scripts/url/query/parse.ts'
 );
 const { getURLArgs } = await jiti.import('../src/scripts/url/query/index.ts');
-const { buildSendEmailHref, createEmailContentId, releaseEmailDraftLink, requestEmailDraft } =
-  await jiti.import('../src/scripts/sendEmail.ts');
+const {
+  buildSendEmailHref,
+  createEmailContentId,
+  releaseEmailDraftLink,
+  requestEmailDraft,
+  saveEmailDraftThen,
+} = await jiti.import('../src/scripts/sendEmail.ts');
 
 test('array defaults apply only when the query parameter is absent', () => {
   const config = { recipients: { type: 'array', default: ['default'] } };
@@ -96,5 +101,40 @@ test('email draft links expose only an ID and transfer data to another channel',
     });
   } finally {
     releaseEmailDraftLink(id);
+  }
+});
+
+test('email draft cleanup runs only after session storage succeeds', () => {
+  const previousStorage = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage');
+  let cleaned = false;
+  try {
+    Object.defineProperty(globalThis, 'sessionStorage', {
+      configurable: true,
+      value: {
+        setItem() {
+          throw new Error('storage full');
+        },
+      },
+    });
+    assert.throws(() => saveEmailDraftThen('draft-id', {}, () => (cleaned = true)), /storage full/);
+    assert.equal(cleaned, false);
+
+    let stored = false;
+    Object.defineProperty(globalThis, 'sessionStorage', {
+      configurable: true,
+      value: {
+        setItem() {
+          stored = true;
+        },
+      },
+    });
+    saveEmailDraftThen('draft-id', {}, () => {
+      assert.equal(stored, true);
+      cleaned = true;
+    });
+    assert.equal(cleaned, true);
+  } finally {
+    if (previousStorage) Object.defineProperty(globalThis, 'sessionStorage', previousStorage);
+    else delete globalThis.sessionStorage;
   }
 });

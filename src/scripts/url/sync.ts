@@ -22,6 +22,8 @@ export function createURLSync(router: Router, initialURL = window.location.href)
   let disposed = false;
   let ownTarget: string | undefined;
   let externalTarget: string | undefined;
+  let externalRoute: object | undefined;
+  let externalVersion = 0;
 
   function currentURL(): string {
     return new URL(router.resolve(router.currentRoute.value.fullPath).href, initial.origin).href;
@@ -47,6 +49,8 @@ export function createURLSync(router: Router, initialURL = window.location.href)
 
   function externalStart(target: string): void {
     version++;
+    externalVersion = version;
+    externalRoute = undefined;
     error.value = undefined;
     pending = false;
     externalTarget = target;
@@ -65,6 +69,7 @@ export function createURLSync(router: Router, initialURL = window.location.href)
       .finally(() => {
         if (!disposed && navigationVersion === version && externalTarget === target) {
           externalTarget = undefined;
+          externalRoute = undefined;
           reset();
         }
       });
@@ -75,6 +80,10 @@ export function createURLSync(router: Router, initialURL = window.location.href)
 
   const removeBefore = router.beforeEach((to) => {
     if (to.fullPath !== ownTarget && to.fullPath !== externalTarget) externalStart(to.fullPath);
+    if (to.fullPath === externalTarget) {
+      externalRoute = to;
+      externalVersion = version;
+    }
   });
   const removeAfter = router.afterEach((to, _from, failure) => {
     if (disposed) return;
@@ -86,14 +95,30 @@ export function createURLSync(router: Router, initialURL = window.location.href)
     }
     if (externalTarget === to.fullPath) {
       externalTarget = undefined;
+      externalRoute = undefined;
       reset();
     } else if (!failure && to.fullPath === ownTarget) {
       confirmed.value = currentURL();
     } else if (!failure) {
       version++;
       externalTarget = undefined;
+      externalRoute = undefined;
       reset();
     }
+  });
+  const removeError = router.onError((cause, to) => {
+    if (
+      disposed ||
+      externalTarget !== to.fullPath ||
+      externalRoute !== to ||
+      externalVersion !== version
+    ) {
+      return;
+    }
+    error.value = cause;
+    externalTarget = undefined;
+    externalRoute = undefined;
+    reset();
   });
 
   async function flush(): Promise<void> {
@@ -158,6 +183,7 @@ export function createURLSync(router: Router, initialURL = window.location.href)
       version++;
       removeBefore();
       removeAfter();
+      removeError();
       router.push = originalPush;
       router.replace = originalReplace;
     },

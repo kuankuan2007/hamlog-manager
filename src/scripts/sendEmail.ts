@@ -65,6 +65,11 @@ export function saveEmailDraft(id: string, draft: EmailDraft): void {
   sessionStorage.setItem(`email-draft:${id}`, JSON.stringify(draft));
 }
 
+export function saveEmailDraftThen(id: string, draft: EmailDraft, afterSave: () => void): void {
+  saveEmailDraft(id, draft);
+  afterSave();
+}
+
 export interface EmailPrepareLinkOptions {
   qslSendId?: number;
   qslReceiveId?: number;

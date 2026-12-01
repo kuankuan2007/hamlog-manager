@@ -84,9 +84,11 @@ test('argument views share values, support array mutations and enforce field-lev
     history: createMemoryHistory(),
     routes: [{ path: '/:path(.*)*', component: {} }],
   });
-  await router.push('/page?tags=a,b&name=initial&custom=one');
+  await router.push('/page?tags=a,b&name=initial&custom=one&counted=one&counted=two');
   globalThis.window = {
-    location: { href: 'https://example.test/page?tags=a,b&name=initial&custom=one' },
+    location: {
+      href: 'https://example.test/page?tags=a,b&name=initial&custom=one&counted=one&counted=two',
+    },
   };
   class PrivateField extends Field {
     #prefix = 'prefix:';
@@ -98,6 +100,19 @@ test('argument views share values, support array mutations and enforce field-lev
     }
     toURL() {
       return this.value.slice(this.#prefix.length);
+    }
+  }
+  let arrayParseCount = 0;
+  class CountedArrayField extends Field {
+    constructor() {
+      super([]);
+    }
+    parse(value) {
+      arrayParseCount++;
+      this.value.push(value);
+    }
+    toURL() {
+      return this.value.join(',');
     }
   }
   const renderer = createRenderer({
@@ -120,6 +135,7 @@ test('argument views share values, support array mutations and enforce field-lev
         tags: { type: 'array' },
         name: { type: 'string', readonly: true },
         custom: new PrivateField(),
+        counted: new CountedArrayField(),
       });
       second = getURLArgs({ tags: { type: 'array', readonly: true }, name: { type: 'string' } });
       return () => null;
@@ -128,6 +144,11 @@ test('argument views share values, support array mutations and enforce field-lev
   app.use(router);
   app.mount({});
   assert.equal(first.custom, 'prefix:one');
+  const parsedArrayCount = arrayParseCount;
+  assert.equal(first.counted.length, 2);
+  assert.equal(first.counted.join(','), 'one,two');
+  assert.deepEqual([...first.counted], ['one', 'two']);
+  assert.equal(arrayParseCount, parsedArrayCount);
   first.tags.push('c');
   assert.deepEqual([...second.tags], ['a', 'b', 'c']);
   second.name = 'changed';
@@ -136,9 +157,24 @@ test('argument views share values, support array mutations and enforce field-lev
     first.name = 'forbidden';
   }, /readonly/);
   assert.throws(() => second.tags.push('forbidden'), /readonly/);
+  const previousTags = first.tags;
+  const tagSnapshots = [];
+  const stopTags = watch(
+    () => first.tags,
+    (value) => tagSnapshots.push([...value]),
+    {
+      flush: 'sync',
+    }
+  );
   await router.push('/other?tags=x&name=next');
+  assert.notEqual(first.tags, previousTags);
   assert.deepEqual([...first.tags], ['x']);
+  assert.deepEqual(tagSnapshots.at(-1), ['x']);
   assert.equal(first.name, 'next');
+  const snapshotsBeforeHashChange = tagSnapshots.length;
+  await router.push('/other?tags=x&name=next#different');
+  assert.equal(tagSnapshots.length, snapshotsBeforeHashChange);
+  stopTags();
   app.unmount();
   getURLService(router).dispose();
 });
@@ -207,6 +243,38 @@ test('a throwing navigation guard does not leave URL writes blocked', async () =
   sync.url.value = 'https://example.test/page?value=ok';
   await new Promise((resolve) => setTimeout(resolve, 10));
   assert.equal(router.currentRoute.value.fullPath, '/page?value=ok');
+  removeError();
+  sync.dispose();
+});
+
+test('a failed history navigation releases URL writes', async () => {
+  const router = createRouter({
+    history: createMemoryHistory(),
+    routes: [{ path: '/:path(.*)*', component: {} }],
+  });
+  await router.push('/page');
+  await router.push('/error');
+  await router.push('/other');
+  const sync = createURLSync(router, 'https://example.test/other');
+  const removeGuard = router.beforeEach((to) => {
+    if (to.path === '/error') throw new Error('history guard error');
+  });
+  let removeError;
+  const failedNavigation = new Promise((resolve) => {
+    removeError = router.onError((cause, to) => {
+      if (to.fullPath === '/error') resolve(cause);
+    });
+  });
+
+  router.options.history.go(-1);
+  const cause = await failedNavigation;
+  assert.match(cause.message, /history guard error/);
+  assert.equal(router.currentRoute.value.fullPath, '/other');
+  sync.url.value = 'https://example.test/other?after-error=ok';
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.equal(router.currentRoute.value.fullPath, '/other?after-error=ok');
+
+  removeGuard();
   removeError();
   sync.dispose();
 });

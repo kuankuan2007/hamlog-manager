@@ -93,6 +93,7 @@ import {
   readEmailDraft,
   requestEmailDraft,
   saveEmailDraft,
+  saveEmailDraftThen,
   type EmailDraft,
   type SendEmailLinkOptions,
 } from '@/scripts/sendEmail';
@@ -186,14 +187,6 @@ async function loadDraft(): Promise<void> {
       }
     : undefined;
 
-  const query: LocationQueryRaw = { ...route.query, 'email-content-id': requestedId };
-  for (const key of legacyKeys) delete query[key];
-  const hash = route.hash;
-  queueMicrotask(() => {
-    if (version === loadVersion && route.path === '/send-email')
-      void router.replace({ query, hash });
-  });
-
   try {
     let draft = readEmailDraft(requestedId) ?? legacy;
     if (!draft && params.has('email-content-id')) {
@@ -204,7 +197,17 @@ async function loadDraft(): Promise<void> {
     }
     draft ??= draftFromLink({ title: '', content: '' });
     Object.assign(args, draft, { cc: addDefaultCc(draft.cc) });
-    saveEmailDraft(requestedId, args);
+    saveEmailDraftThen(requestedId, args, () => {
+      if (hasLegacy || params.get('email-content-id') !== requestedId) {
+        const query: LocationQueryRaw = { ...route.query, 'email-content-id': requestedId };
+        for (const key of legacyKeys) delete query[key];
+        const hash = route.hash;
+        queueMicrotask(() => {
+          if (version === loadVersion && route.path === '/send-email')
+            void router.replace({ query, hash });
+        });
+      }
+    });
     draftReady.value = true;
   } catch (reason) {
     if (version === loadVersion)

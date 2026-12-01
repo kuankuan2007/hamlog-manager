@@ -16,12 +16,27 @@ export function getURLArgs<const T extends URLArgsConfig>(config: T): URLArgs<T>
   const result: Record<string, unknown> = {};
   for (const [key, fieldConfig] of Object.entries(config)) {
     const field = createField(fieldConfig);
-    const read = () => {
+    let previousValues: string[] | undefined;
+    let previousValue: unknown;
+    let hasPreviousValue = false;
+    const parsed = computed(() => {
       const values = search[key];
-      field.reset(values !== undefined);
-      if (values) for (const value of values) field.parse(value);
-      return field.value;
-    };
+      const snapshot = values === undefined ? undefined : [...values];
+      const unchanged =
+        previousValues === undefined
+          ? snapshot === undefined
+          : snapshot !== undefined &&
+            previousValues.length === snapshot.length &&
+            previousValues.every((value, index) => value === snapshot[index]);
+      if (hasPreviousValue && unchanged) return previousValue;
+
+      field.reset(snapshot !== undefined);
+      if (snapshot) for (const value of snapshot) field.parse(value);
+      previousValues = snapshot;
+      previousValue = Array.isArray(field.value) ? [...field.value] : field.value;
+      hasPreviousValue = true;
+      return previousValue;
+    });
     const write = (value: unknown) => {
       if (field.isReadonly) throw new TypeError(`URL field ${key} is readonly`);
       field.value = value;
@@ -29,14 +44,17 @@ export function getURLArgs<const T extends URLArgsConfig>(config: T): URLArgs<T>
       if (serialized || Array.isArray(value)) search[key] = [serialized];
       else delete search[key];
     };
-    const initial = read();
-    const array = Array.isArray(initial)
-      ? createArrayView(() => read() as unknown[], write, field.isReadonly)
+    const array = Array.isArray(parsed.value)
+      ? computed(() => {
+          const snapshot = parsed.value;
+          return Array.isArray(snapshot)
+            ? createArrayView(() => parsed.value as unknown[], write, field.isReadonly)
+            : undefined;
+        })
       : undefined;
     result[key] = computed({
       get: () => {
-        const value = read();
-        return array ?? value;
+        return array?.value ?? parsed.value;
       },
       set: write,
     });

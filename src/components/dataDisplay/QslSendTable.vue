@@ -14,12 +14,12 @@
       </thead>
       <tbody>
         <tr v-for="record in records" :key="record.id">
-          <td>{{ record.id }}</td>
-          <td>{{ record.callsign }}</td>
-          <td>{{ record.sentAt }}</td>
-          <td>{{ record.confirmedAt ?? '—' }}</td>
+          <td class="data-mono">{{ record.id }}</td>
+          <td class="data-mono">{{ record.callsign }}</td>
+          <td class="data-mono">{{ record.sentAt }}</td>
+          <td class="data-mono">{{ record.confirmedAt ?? '—' }}</td>
           <td>{{ formatStatusValue(record.status) }}</td>
-          <td>{{ record.trackingNumber ?? '—' }}</td>
+          <td class="data-mono">{{ record.trackingNumber ?? '—' }}</td>
           <td v-if="showActions">
             <DataActionBar :actions="getActions(record)" />
           </td>

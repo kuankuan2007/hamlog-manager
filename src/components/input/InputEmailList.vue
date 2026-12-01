@@ -62,7 +62,13 @@
         <button class="remove-button" type="button" @click="removeItem(index)">✖</button>
       </li>
     </ul>
-    <input type="text" v-model="inputValue" :placeholder="placeholder" @keydown="handleKeydown" />
+    <input
+      class="data-mono"
+      type="text"
+      v-model="inputValue"
+      :placeholder="placeholder"
+      @keydown="handleKeydown"
+    />
   </div>
 </template>
 

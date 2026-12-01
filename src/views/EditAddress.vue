@@ -11,7 +11,7 @@
       </p>
       <p>
         邮政编码：
-        <input type="text" name="postalCode" required v-model="args.postalCode" />
+        <input class="data-mono" type="text" name="postalCode" required v-model="args.postalCode" />
       </p>
       <p>
         地址：

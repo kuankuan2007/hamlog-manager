@@ -1,5 +1,9 @@
 // Keep these stacks flat: the browser falls back per glyph, using Times New Roman
 // for Latin text and the following GB/T-oriented CJK family for Chinese text.
+$font-data-mono:
+  'Fira Code', 'Monaspace Neon', 'JetBrains Mono', 'Cascadia Code', 'Cascadia Mono',
+  'IBM Plex Mono', 'Source Code Pro', 'SFMono-Regular', 'Consolas', 'Menlo', 'Monaco',
+  'Liberation Mono', 'Ubuntu Mono', monospace;
 $font-document-fangsong:
   'Times New Roman', '仿宋_GB2312', 'FangSong_GB2312', 'FangSong', '仿宋', 'STFangsong', '华文仿宋',
   'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', '宋体', 'Liberation Serif', 'Nimbus Roman',

@@ -5,7 +5,14 @@
       <p>呼号： <KInputCallsign id="callsign" required v-model="args.callsign" /></p>
       <p>
         邮政编码：
-        <input type="text" id="postalCode" name="postalCode" required v-model="args.postalCode" />
+        <input
+          class="data-mono"
+          type="text"
+          id="postalCode"
+          name="postalCode"
+          required
+          v-model="args.postalCode"
+        />
       </p>
       <p>
         地址： <input type="text" id="address" name="address" required v-model="args.address" />

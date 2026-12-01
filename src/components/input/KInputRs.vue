@@ -1,5 +1,5 @@
 <template>
-  <input v-model.number.lazy="inputValue" type="number" />
+  <input class="data-mono" v-model.number.lazy="inputValue" type="number" />
 </template>
 <script setup lang="ts">
 const modelValue = defineModel<number>('modelValue', { default: 59 });

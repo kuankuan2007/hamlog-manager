@@ -4,9 +4,9 @@
     <p v-if="loading">正在加载记录……</p>
     <p v-else-if="error" class="error">{{ error }}</p>
     <form v-else-if="record" @submit.prevent="submitForm">
-      <p>记录 ID：{{ record.id }}</p>
-      <p>呼号：{{ record.callsign }}</p>
-      <p>发送日期：{{ record.sentAt }}</p>
+      <p>记录 ID：<span class="data-mono">{{ record.id }}</span></p>
+      <p>呼号：<span class="data-mono">{{ record.callsign }}</span></p>
+      <p>发送日期：<span class="data-mono">{{ record.sentAt }}</span></p>
       <p>
         邮件状态：
         <select v-model="args.status" name="status" required>
@@ -17,7 +17,13 @@
       </p>
       <p>
         确认日期：
-        <input v-model="args.confirmedAt" type="date" name="confirmedAt" required />
+        <input
+          class="data-mono"
+          v-model="args.confirmedAt"
+          type="date"
+          name="confirmedAt"
+          required
+        />
       </p>
       <p>
         <button type="submit" :disabled="submitting">

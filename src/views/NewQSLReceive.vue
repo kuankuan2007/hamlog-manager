@@ -3,7 +3,15 @@
     <h1>新增 QSL 收件记录</h1>
     <form @submit.prevent="submitForm">
       <p>呼号：<KInputCallsign v-model="args.callsign" required /></p>
-      <p>收件日期：<input v-model="args.receivedAt" type="date" name="receivedAt" required /></p>
+      <p>
+        收件日期：<input
+          class="data-mono"
+          v-model="args.receivedAt"
+          type="date"
+          name="receivedAt"
+          required
+        />
+      </p>
       <p>
         <button type="submit" :disabled="submitting">{{ submitting ? '提交中' : '提交' }}</button>
       </p>

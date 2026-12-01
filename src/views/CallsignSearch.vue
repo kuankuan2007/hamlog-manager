@@ -14,7 +14,7 @@
       <h2>搜索结果</h2>
       <ul class="result-list" v-if="searchResult.length > 0" ref="resultListEle">
         <li v-for="item in searchResult" :key="item.callsign">
-          <h3 class="callsign-data">{{ item.callsign }}</h3>
+          <h3 class="callsign-data data-mono">{{ item.callsign }}</h3>
           <p>
             <a :href="`/callsign/${item.callsign}`" class="detail-button" target="_blank">详情</a>
             <a
@@ -26,7 +26,7 @@
           </p>
           <CommunicationLogBasicTable :records="item.logs" time-field="time">
             <template #callsign="{ record }">
-              <span class="callsign-data">{{ record.callsign }}</span>
+              <span class="callsign-data data-mono">{{ record.callsign }}</span>
             </template>
           </CommunicationLogBasicTable>
         </li>

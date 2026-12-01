@@ -8,7 +8,7 @@
       </p>
       <p>
         邮箱：
-        <input v-model="args.email" type="email" required />
+        <input class="data-mono" v-model="args.email" type="email" required />
       </p>
       <p>来源：<strong>manual</strong></p>
       <p>

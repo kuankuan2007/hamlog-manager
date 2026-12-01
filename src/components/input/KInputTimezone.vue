@@ -1,5 +1,5 @@
 <template>
-  <select v-model.number="timezoneResult" aria-label="时区">
+  <select class="data-mono" v-model.number="timezoneResult" aria-label="时区">
     <option v-for="timezone in timezones" :key="timezone" :value="timezone">
       {{ formatTimezone(timezone) }}
     </option>

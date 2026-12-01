@@ -11,9 +11,9 @@
       </thead>
       <tbody>
         <tr v-for="record in records" :key="record.id">
-          <td>{{ record.id }}</td>
-          <td>{{ record.callsign }}</td>
-          <td>{{ record.receivedAt }}</td>
+          <td class="data-mono">{{ record.id }}</td>
+          <td class="data-mono">{{ record.callsign }}</td>
+          <td class="data-mono">{{ record.receivedAt }}</td>
           <td v-if="showActions">
             <DataActionBar :actions="getActions(record)" />
           </td>

@@ -46,13 +46,13 @@
               <tr v-for="record in unsentQSLLogs" :key="record.id">
                 <td>
                   <RouterLink :to="`/callsign/${encodeURIComponent(record.callsign)}`">
-                    {{ record.callsign }}
+                    <span class="data-mono">{{ record.callsign }}</span>
                   </RouterLink>
                 </td>
-                <td>{{ record.time }}</td>
-                <td>{{ record.frequency }}</td>
-                <td>{{ record.rxReport }}</td>
-                <td>{{ record.txReport }}</td>
+                <td class="data-mono">{{ record.time }}</td>
+                <td class="data-mono">{{ record.frequency }}</td>
+                <td class="data-mono">{{ record.rxReport }}</td>
+                <td class="data-mono">{{ record.txReport }}</td>
                 <td>{{ formatUnsentType(record.reason) }}</td>
                 <td>
                   <a

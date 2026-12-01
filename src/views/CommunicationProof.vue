@@ -46,7 +46,7 @@
             <ul v-if="searchResults.length" class="search-results">
               <li v-for="result in searchResults" :key="result.callsign">
                 <div class="callsign-heading">
-                  <strong class="callsign-data">{{ result.callsign }}</strong>
+                  <strong class="callsign-data data-mono">{{ result.callsign }}</strong>
                   <span
                     >{{
                       logsByCallsign[result.callsign]?.length ?? result.logs.length
@@ -66,8 +66,10 @@
                         @change="toggleRecord(record)"
                       />
                       <span>
-                        {{ record.time }} · {{ record.frequency.toFixed(3) }} MHz ·
-                        {{ record.mode }} · {{ record.rxReport }}/{{ record.txReport }}
+                        <span class="data-mono">
+                          {{ record.time }} · {{ record.frequency.toFixed(3) }} MHz ·
+                          {{ record.mode }} · {{ record.rxReport }}/{{ record.txReport }}
+                        </span>
                       </span>
                     </label>
                   </li>
@@ -88,8 +90,10 @@
                           @change="toggleRecord(record)"
                         />
                         <span>
-                          {{ record.time }} · {{ record.frequency.toFixed(3) }} MHz ·
-                          {{ record.mode }} · {{ record.rxReport }}/{{ record.txReport }}
+                          <span class="data-mono">
+                            {{ record.time }} · {{ record.frequency.toFixed(3) }} MHz ·
+                            {{ record.mode }} · {{ record.rxReport }}/{{ record.txReport }}
+                          </span>
                         </span>
                       </label>
                     </li>
@@ -105,10 +109,9 @@
           <h3>已选 {{ sortedPrintData.length }} 条</h3>
           <ul>
             <li v-for="record in sortedPrintData" :key="record.id">
-              <span
-                >{{ record.callsign }} · {{ record.time }} ·
-                {{ record.frequency.toFixed(3) }} MHz</span
-              >
+              <span class="data-mono">
+                {{ record.callsign }} · {{ record.time }} · {{ record.frequency.toFixed(3) }} MHz
+              </span>
               <button type="button" @click="removeRecord(record.id)">移除</button>
             </li>
           </ul>

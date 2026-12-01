@@ -1,6 +1,6 @@
 <template>
   <div class="box">
-    <h1>{{ callsign.toUpperCase() }}</h1>
+    <h1 class="data-mono">{{ callsign.toUpperCase() }}</h1>
     <div class="quick-link">
       <a class="qrz-link" :href="`https://www.qrz.com/db/${callsign.toUpperCase()}`" target="_blank"
         >QRZ.com</a

@@ -1,6 +1,6 @@
 <template>
   <div class="input-search" @keydown="handleKeyDown" ref="boxEle">
-    <input class="input-search-input" type="text" v-model="modelValue" v-bind="$attrs" />
+    <input class="input-search-input data-mono" type="text" v-model="modelValue" v-bind="$attrs" />
     <div
       class="input-search-result-box"
       v-if="props.enableSearch && props.searchResult && props.searchResult.length > 0"

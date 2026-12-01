@@ -1,7 +1,6 @@
 <template>
-  时间：<input type="datetime-local" v-model="htmlInputValue" /> 时区：<k-input-timezone-raw
-    v-model="timezone"
-  />
+  时间：<input class="data-mono" type="datetime-local" v-model="htmlInputValue" />
+  时区：<k-input-timezone-raw v-model="timezone" />
   <br />
   <div>UTC: {{ modelValue }}</div>
 </template>

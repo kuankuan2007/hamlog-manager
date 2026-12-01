@@ -18,7 +18,7 @@
       :show-summary="false"
     >
       <template #callsign="{ record }">
-        {{ showCallsign ? record.callsign : 'XXXXXX' }}
+        <span class="data-mono">{{ showCallsign ? record.callsign : 'XXXXXX' }}</span>
       </template>
     </CommunicationLogTable>
   </div>

@@ -1,4 +1,4 @@
-<template><input type="number" v-model="inputValue" step="0.001" /> MHZ</template>
+<template><input class="data-mono" type="number" v-model="inputValue" step="0.001" /> MHZ</template>
 <script setup lang="ts">
 import { defaultValue } from '@/config';
 

@@ -27,7 +27,7 @@
         <tr
           v-for="record in records"
           :key="record.id"
-          :id="rowIdPrefix ? `${rowIdPrefix}${record.id}` : undefined"
+          v-url-hash-active="rowIdPrefix ? `${rowIdPrefix}${record.id}` : undefined"
         >
           <td class="data-mono">{{ record.id }}</td>
           <td class="data-mono">{{ record.sequenceNumber }}</td>
@@ -59,6 +59,7 @@ import type { CommunicationLog } from '@schema/communicationLog';
 import DataActionBar, { type DataAction } from '@/components/dataDisplay/DataActionBar.vue';
 import { buildEmailPrepareHref } from '@/scripts/sendEmail';
 import getShowText from '@/scripts/showText';
+import { vUrlHashActive } from '@/scripts/url';
 
 const props = withDefaults(
   defineProps<{
@@ -101,7 +102,7 @@ function getActions(record: CommunicationLog): DataAction[] {
     },
     {
       label: '新建',
-      href: `/new-log?callsign=${encodeURIComponent(record.callsign)}`,
+      href: `/new-log?callsign=${encodeURIComponent(record.callsign)}#rx-report`,
       target: '_blank',
     },
     {
@@ -114,7 +115,15 @@ function getActions(record: CommunicationLog): DataAction[] {
 </script>
 
 <style scoped lang="scss">
+@use '@/styles/theme.scss' as *;
+
 .table-wrapper {
   overflow-x: auto;
+}
+
+tr.url-hash-active > td {
+  @include theme.use {
+    background: color.mix(theme.get('strong-color'), theme.get('background'), 20%);
+  }
 }
 </style>

@@ -1,4 +1,6 @@
 import PageNotFoundView from '@/views/PageNotFoundView.vue';
+import { installHashRouteSync } from '@/scripts/url/hash/routeSync';
+import { getURLService } from '@/scripts/url/service';
 import { createRouter, createWebHistory } from 'vue-router';
 
 const router = createRouter({
@@ -154,6 +156,13 @@ router.beforeEach((to) => {
   hideHeader.value = (to.meta.hideHeader as boolean) || false;
   return;
 });
+
+const urlService = getURLService(router);
+const disposeHashSync = installHashRouteSync(router, urlService.confirmedURL);
+export function disposeURLService(): void {
+  disposeHashSync();
+  urlService.dispose();
+}
 
 export const title = ref(defaultTitle);
 export const fullscreen = ref(false);

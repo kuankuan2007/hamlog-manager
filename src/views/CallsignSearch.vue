@@ -2,23 +2,35 @@
   <div class="box">
     <h1>呼号搜索</h1>
     <p class="search-box">
-      <KInputCallsign v-model="args.query" placeholder="输入呼号进行搜索" :enable-search="false" />
+      <KInputCallsign
+        id="query"
+        autofocus
+        v-model="args.query"
+        placeholder="输入呼号进行搜索"
+        :enable-search="false"
+      />
       <a
-        :href="`/new-log?callsign=${encodeURIComponent(args.query)}`"
+        :href="
+          args.query
+            ? `/new-log?callsign=${encodeURIComponent(args.query)}#rx-report`
+            : '/new-log#callsign'
+        "
         class="new-log-button"
         target="_blank"
         >新增通联记录</a
       >
     </p>
     <div class="result-box">
-      <h2>搜索结果</h2>
+      <h2 v-url-hash-active="'search-results'">搜索结果</h2>
       <ul class="result-list" v-if="searchResult.length > 0" ref="resultListEle">
         <li v-for="item in searchResult" :key="item.callsign">
-          <h3 class="callsign-data data-mono">{{ item.callsign }}</h3>
+          <h3 v-url-hash-active="`search-results-${item.callsign}`" class="callsign-data data-mono">
+            {{ item.callsign }}
+          </h3>
           <p>
             <a :href="`/callsign/${item.callsign}`" class="detail-button" target="_blank">详情</a>
             <a
-              :href="`/new-log?callsign=${encodeURIComponent(item.callsign)}`"
+              :href="`/new-log?callsign=${encodeURIComponent(item.callsign)}#rx-report`"
               class="new-log-button"
               target="_blank"
               >新增通联记录</a
@@ -42,7 +54,7 @@ import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { highlight } from '@/scripts/searchHighlight';
 import type { CommunicationLogSearchResult } from '@schema/communicationLog';
-import { getURLArgs } from '@/scripts/urlArgs';
+import { getURLArgs, vUrlHashActive } from '@/scripts/url';
 
 const args = getURLArgs({ query: { type: 'string' } });
 const searchResult = ref<CommunicationLogSearchResult[]>([]);
@@ -53,15 +65,21 @@ function highlightCallsign(callsign: string) {
 }
 
 let abortController: AbortController | null = null;
+onScopeDispose(() => abortController?.abort());
 
 function updateSearchResult(query: string) {
   abortController?.abort();
-  abortController = new AbortController();
-  searchCallsign(query, abortController).then((res) => {
-    if (args.query === query) {
-      searchResult.value = res;
-    }
-  });
+  const controller = new AbortController();
+  abortController = controller;
+  searchCallsign(query, controller)
+    .then((res) => {
+      if (!controller.signal.aborted && args.query === query) {
+        searchResult.value = res;
+      }
+    })
+    .catch((error: unknown) => {
+      if (!controller.signal.aborted) console.error(error);
+    });
 }
 watch(
   () => args.query,

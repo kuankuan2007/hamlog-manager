@@ -11,6 +11,7 @@ Hamlog Manager 是一个面向业余无线电通联记录的本地管理应用�
 - [服务端](server.md)：服务启动、路由分层、数据库访问、迁移与外部查询。
 - [数据库](database.md)：当前 SQLite 表、关系、索引和维护机制。
 - [Web 前端](web.md)：页面、路由、组件和前端 API 层。
+- [URL 状态与导航](url.md)：query 字段、Router 同步、hash 锚点和 URL 测试。
 
 ## 技术栈
 
@@ -43,7 +44,7 @@ hamlog-manager/
 │  ├─ components/        # Vue 通用组件
 │  ├─ config/            # 前端配置转发（仅 selfInfo）
 │  ├─ router/            # 页面路由
-│  ├─ scripts/           # 邮件正文、本人信息、发送链接等业务脚本
+│  ├─ scripts/           # URL 状态、hash 锚点、邮件正文/草稿、本人信息等业务脚本
 │  ├─ styles/            # 全局样式和主题
 │  └─ views/             # 页面组件
 ├─ util/                 # 前后端共享工具
@@ -87,9 +88,12 @@ Vite 会把 `/api` 代理到 `http://localhost:3000`；若用 `--host` / `--port
 | `pnpm build` | 类型检查并构建 Web |
 | `pnpm preview` | 预览 Web 构建产物 |
 | `pnpm type-check` | 运行 Vue/TypeScript 类型检查 |
-| `pnpm lint` | 运行 ESLint |
-| `pnpm lint:fix` | 运行 ESLint 并自动修复 |
+| `pnpm lint` | 运行 Oxlint |
+| `pnpm lint:fix` | 运行 Oxlint 并自动修复 |
 | `pnpm server-build` | 将服务端构建到 `server-dist/` |
 | `pnpm server-start` | 构建并启动 API 服务 |
+| `pnpm run test:url-core` | URL 同步服务、query 视图和共享字段测试 |
+| `pnpm run test:url-args` | URL 参数字段和邮件草稿链接测试 |
+| `pnpm run test:url-hash` | hash 锚点指令与生命周期测试 |
 
 如需在启动前检查并修复通联展示序号，可执行 `pnpm server-start -- --maintain-sequence-numbers`。

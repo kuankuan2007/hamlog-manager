@@ -2,9 +2,11 @@
   <div class="box">
     <h1>新增 QSL 收件记录</h1>
     <form @submit.prevent="submitForm">
-      <p>呼号：<KInputCallsign v-model="args.callsign" required /></p>
+      <p>呼号：<KInputCallsign id="callsign" v-model="args.callsign" required /></p>
       <p>
-        收件日期：<input
+        收件日期：
+        <input
+          v-url-hash-focus="'received-at'"
           class="data-mono"
           v-model="args.receivedAt"
           type="date"
@@ -24,11 +26,11 @@ import { type CreateQSLReceiveInput, newQSLReceive } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getCurrentTimeTagString } from '@util/time';
-import { DateTagField, getURLArgs } from '@/scripts/urlArgs';
+import { DateTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   callsign: { type: 'string' },
-  receivedAt: new DateTagField(getCurrentTimeTagString().slice(0, 10)),
+  receivedAt: new DateTagField<false>(getCurrentTimeTagString().slice(0, 10)),
 });
 const submitting = ref(false);
 

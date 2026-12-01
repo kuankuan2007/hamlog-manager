@@ -109,7 +109,7 @@ Vite 会把 `/api` 代理到 `http://localhost:3000`，浏览器访问 Vite 输�
 | `pnpm build` | 类型检查并构建 Web 到 `dist/` |
 | `pnpm preview` | 预览 Web 构建产物 |
 | `pnpm type-check` | 运行 Vue/TypeScript 类型检查 |
-| `pnpm lint` | 运行 ESLint |
+| `pnpm lint` | 运行 Oxlint |
 | `pnpm server-build` | 将服务端构建到 `server-dist/` |
 | `pnpm server-start` | 构建并启动 API 服务 |
 | `pnpm server-start -- --init` | 全新部署时创建空数据库（文件已存在则警告并忽略） |
@@ -125,7 +125,7 @@ Vite 会把 `/api` 代理到 `http://localhost:3000`，浏览器访问 Vite 输�
 | `/new-log` | 新增通联 | 提交新通联记录，支持 `?callsign=` 预填 |
 | `/new-address` / `/edit-address` | 新建 / 编辑地址 | 维护 QSL 邮寄地址 |
 | `/address-list` | 地址列表 | 浏览全部地址 |
-| `/address-print` | 地址打印 | 筛选待寄 QSL 的呼号并批量打印 |
+| `/address-print?callsigns={callsigns}` | 地址打印 | 按呼号列表批量读取地址并打印 |
 | `/new-qsl-send` / `/new-qsl-receive` | QSL 发件 / 收件登记 | 新增收发记录 |
 | `/confirm-qsl-send?id={id}` | 确认 QSL 发件 | 设置状态：已收到 / 已退回 / 未收到 |
 | `/qsl-manager` | QSL 管理 | 查看全部收发记录并快速确认 |
@@ -152,7 +152,7 @@ hamlog-manager/
 │  ├─ components/        # Vue 通用组件
 │  ├─ config/            # 前端配置转发（仅 selfInfo）
 │  ├─ router/            # 页面路由
-│  ├─ scripts/           # 邮件正文、本人信息、发送链接等业务脚本
+│  ├─ scripts/           # URL 状态与 hash、邮件正文/草稿、本人信息等业务脚本
 │  ├─ styles/            # 全局样式和主题
 │  └─ views/             # 页面组件
 ├─ util/                 # 前后端共享工具
@@ -182,6 +182,7 @@ hamlog-manager/
 | [docs/server.md](docs/server.md) | 服务端：启动与构建、目录职责、配置体系、数据库迁移、读写行为、QRZ.com 查询 |
 | [docs/database.md](docs/database.md) | 数据库：表结构、索引、关联与写入语义、迁移边界、维护建议 |
 | [docs/web.md](docs/web.md) | Web 前端：页面路由与行为、前端 API 层、组件、样式与构建 |
+| [docs/url.md](docs/url.md) | URL 状态与导航：query 字段、Router 同步、hash 锚点和 URL 测试 |
 
 ## 许可证
 

@@ -9,7 +9,7 @@
       <p>发送日期：<span class="data-mono">{{ record.sentAt }}</span></p>
       <p>
         邮件状态：
-        <select v-model="args.status" name="status" required>
+        <select v-url-hash-focus="'status'" v-model="args.status" name="status" required>
           <option value="received">已收到</option>
           <option value="returned">已退回</option>
           <option value="not_received">未收到</option>
@@ -18,6 +18,7 @@
       <p>
         确认日期：
         <input
+          v-url-hash-focus="'confirmed-at'"
           class="data-mono"
           v-model="args.confirmedAt"
           type="date"
@@ -40,18 +41,24 @@ import { confirmQSLSend, type ConfirmQSLSendInput } from '@/api/update';
 import type { QSLSend } from '@schema/qsl';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getCurrentTimeTagString } from '@util/time';
-import { DateTagField, getURLArgs } from '@/scripts/urlArgs';
+import { DateTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   id: { type: 'number', integer: true, min: 1 },
   status: { type: 'choice', values: ['received', 'returned', 'not_received'] },
-  confirmedAt: new DateTagField(),
+  confirmedAt: new DateTagField<false>(),
 });
 
 const record = ref<QSLSend | null>(null);
 const loading = ref(false);
 const error = ref<string | null>(null);
 const submitting = ref(false);
+let loadVersion = 0;
+let loadController: AbortController | undefined;
+onScopeDispose(() => {
+  loadVersion++;
+  loadController?.abort();
+});
 
 async function submitForm() {
   if (record.value === null || !args.status) return;
@@ -78,28 +85,37 @@ async function submitForm() {
 }
 
 async function loadRecord() {
-  if (!Number.isSafeInteger(args.id) || args.id <= 0) {
+  loadController?.abort();
+  loadController = new AbortController();
+  const version = ++loadVersion;
+  const id = args.id;
+  if (!Number.isSafeInteger(id) || id <= 0) {
     error.value = '缺少有效的 QSL 发件记录 ID';
     record.value = null;
+    loading.value = false;
     return;
   }
 
   loading.value = true;
   error.value = null;
+  record.value = null;
   try {
-    record.value = await selectQSLSendById(args.id);
-    if (record.value === null) {
-      error.value = `未找到 ID 为 ${args.id} 的 QSL 发件记录`;
+    const result = await selectQSLSendById(id, loadController.signal);
+    if (version !== loadVersion || args.id !== id) return;
+    record.value = result;
+    if (result === null) {
+      error.value = `未找到 ID 为 ${id} 的 QSL 发件记录`;
       return;
     }
-    if (!args.status) args.status = record.value.status ?? 'received';
+    if (!args.status) args.status = result.status ?? 'received';
     if (!args.confirmedAt) {
-      args.confirmedAt = record.value.confirmedAt ?? getCurrentTimeTagString().slice(0, 10);
+      args.confirmedAt = result.confirmedAt ?? getCurrentTimeTagString().slice(0, 10);
     }
   } catch (reason) {
+    if (version !== loadVersion || args.id !== id) return;
     error.value = `加载失败：${reason instanceof Error ? reason.message : String(reason)}`;
   } finally {
-    loading.value = false;
+    if (version === loadVersion && args.id === id) loading.value = false;
   }
 }
 

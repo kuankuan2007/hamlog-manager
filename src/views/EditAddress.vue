@@ -7,19 +7,37 @@
     <form v-if="callsign" @submit.prevent="submitForm">
       <p>
         呼号：
-        <KInputCallsign :model-value="callsign" readonly />
+        <KInputCallsign id="callsign" :model-value="callsign" readonly />
       </p>
       <p>
         邮政编码：
-        <input class="data-mono" type="text" name="postalCode" required v-model="args.postalCode" />
+        <input
+          v-url-hash-focus="'postal-code'"
+          class="data-mono"
+          type="text"
+          name="postalCode"
+          required
+          v-model="args.postalCode"
+        />
       </p>
       <p>
         地址：
-        <input type="text" name="address" required v-model="args.address" />
+        <input
+          v-url-hash-focus="'address'"
+          type="text"
+          name="address"
+          required
+          v-model="args.address"
+        />
       </p>
       <p>
         收件人姓名：
-        <input type="text" name="recipientName" v-model="args.recipientName" />
+        <input
+          v-url-hash-focus="'recipient-name'"
+          type="text"
+          name="recipientName"
+          v-model="args.recipientName"
+        />
       </p>
       <p>
         <button type="submit" :disabled="submitting || loading">
@@ -37,7 +55,7 @@ import { selectAddressByCallsign } from '@/api/select';
 import { type CreateAddressRequest, newAddress } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
-import { getURLArgs } from '@/scripts/urlArgs';
+import { getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   callsign: { type: 'string' },
@@ -50,6 +68,12 @@ const loading = ref(false);
 const submitting = ref(false);
 const loadError = ref<string | null>(null);
 const mode = ref<'edit' | 'create'>('edit');
+let loadVersion = 0;
+let loadController: AbortController | undefined;
+onScopeDispose(() => {
+  loadVersion++;
+  loadController?.abort();
+});
 
 const pageTitle = computed(() => {
   if (mode.value === 'edit') return '编辑地址';
@@ -57,12 +81,20 @@ const pageTitle = computed(() => {
 });
 
 async function loadAddress(): Promise<void> {
-  if (!callsign.value) return;
+  loadController?.abort();
+  loadController = new AbortController();
+  const version = ++loadVersion;
+  const requestedCallsign = callsign.value;
+  if (!requestedCallsign) {
+    loading.value = false;
+    return;
+  }
 
   loading.value = true;
   loadError.value = null;
   try {
-    const result = await selectAddressByCallsign(callsign.value);
+    const result = await selectAddressByCallsign(requestedCallsign, loadController.signal);
+    if (version !== loadVersion || callsign.value !== requestedCallsign) return;
     if (result === null) {
       mode.value = 'create';
       return;
@@ -73,9 +105,10 @@ async function loadAddress(): Promise<void> {
     if (!args.address) args.address = result.address;
     if (!args.recipientName) args.recipientName = result.recipientName ?? '';
   } catch (reason) {
+    if (version !== loadVersion || callsign.value !== requestedCallsign) return;
     loadError.value = reason instanceof Error ? reason.message : String(reason);
   } finally {
-    loading.value = false;
+    if (version === loadVersion && callsign.value === requestedCallsign) loading.value = false;
   }
 }
 

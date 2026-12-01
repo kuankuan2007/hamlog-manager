@@ -1,15 +1,16 @@
-export abstract class Field<T> {
+export abstract class Field<T, ReadonlyValue extends boolean = boolean> {
   protected readonly defaultValue: T;
-  readonly isReadonly: boolean;
+  readonly isReadonly: ReadonlyValue;
   value: T;
 
-  constructor(defaultValue: T, isReadonly = false) {
+  constructor(defaultValue: T, isReadonly: ReadonlyValue = false as ReadonlyValue) {
     this.defaultValue = defaultValue;
     this.isReadonly = isReadonly;
     this.value = this.copyDefaultValue();
   }
 
-  reset(): void {
+  reset(_hasURLValues = false): void {
+    void _hasURLValues;
     this.value = this.copyDefaultValue();
   }
 
@@ -73,12 +74,34 @@ export type FieldValue<T extends FieldConfig> =
               : Value | ''
             : never;
 
+type IsReadonly<T extends FieldConfig> = T extends { readonly isReadonly: infer Value }
+  ? true extends Value
+    ? true
+    : false
+  : T extends { readonly?: infer Value }
+    ? true extends Value
+      ? true
+      : false
+    : false;
+
 export type URLArgs<T extends URLArgsConfig> = {
-  -readonly [Key in keyof T]: FieldValue<T[Key]>;
+  -readonly [Key in keyof T as IsReadonly<T[Key]> extends true ? never : Key]: FieldValue<T[Key]>;
+} & {
+  readonly [
+    Key in keyof T as IsReadonly<T[Key]> extends true ? Key : never
+  ]: import('vue').DeepReadonly<FieldValue<T[Key]>>;
 };
 
 export type HasReadonlyField<T extends URLArgsConfig> = true extends {
-  [Key in keyof T]: T[Key] extends { readonly: true } ? true : false;
+  [Key in keyof T]: T[Key] extends { readonly isReadonly: infer ReadonlyValue }
+    ? true extends ReadonlyValue
+      ? true
+      : false
+    : T[Key] extends { readonly?: infer ReadonlyValue }
+      ? true extends ReadonlyValue
+        ? true
+        : false
+      : false;
 }[keyof T]
   ? true
   : false;

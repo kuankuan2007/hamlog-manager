@@ -6,6 +6,7 @@
           <label>
             对方单位名称
             <input
+              v-url-hash-focus="'recipient-organization'"
               class="recipient-input"
               v-model.trim="args.recipientOrganization"
               type="text"
@@ -17,7 +18,7 @@
         <div>
           <label>
             称呼
-            <select v-model="args.recipientName">
+            <select v-url-hash-focus="'recipient-name'" v-model="args.recipientName">
               <option v-for="name in recipientNameList" :key="name" :value="name">
                 {{ name }}
               </option>
@@ -33,12 +34,17 @@
       </div>
 
       <section class="log-picker">
-        <h2>选择通联记录</h2>
+        <h2 v-url-hash-active="'log-picker'">选择通联记录</h2>
         <div class="search-control">
           <div class="search-row">
             <label>
               按呼号搜索
-              <input v-model.trim="args.search" type="search" placeholder="输入完整或部分呼号" />
+              <input
+                v-url-hash-focus="'callsign-search'"
+                v-model.trim="args.search"
+                type="search"
+                placeholder="输入完整或部分呼号"
+              />
             </label>
           </div>
           <div v-if="hasSearched" ref="searchPopover" class="search-popover">
@@ -61,6 +67,7 @@
                   >
                     <label>
                       <input
+                        v-url-hash-focus="`record-selection-${record.id}`"
                         type="checkbox"
                         :checked="isSelected(record.id)"
                         @change="toggleRecord(record)"
@@ -85,6 +92,7 @@
                     <li v-for="record in logsByCallsign[result.callsign].slice(3)" :key="record.id">
                       <label>
                         <input
+                          v-url-hash-focus="`record-selection-${record.id}`"
                           type="checkbox"
                           :checked="isSelected(record.id)"
                           @change="toggleRecord(record)"
@@ -106,7 +114,7 @@
         </div>
 
         <section v-if="sortedPrintData.length" class="selected-logs">
-          <h3>已选 {{ sortedPrintData.length }} 条</h3>
+          <h3 v-url-hash-active="'log-picker-selected'">已选 {{ sortedPrintData.length }} 条</h3>
           <ul>
             <li v-for="record in sortedPrintData" :key="record.id">
               <span class="data-mono">
@@ -210,7 +218,7 @@ import {
 import { highlight } from '@/scripts/searchHighlight';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { selfInfoData } from '@/scripts/selfInfo';
-import { getURLArgs } from '@/scripts/urlArgs';
+import { getURLArgs, vUrlHashFocus, vUrlHashActive } from '@/scripts/url';
 
 const args = getURLArgs({
   ids: { type: 'array' },
@@ -235,6 +243,12 @@ const recipientNameList = ['您', '贵单位', '友台'] as const;
 
 let requestVersion = 0;
 let searchController: AbortController | undefined;
+let recordsController: AbortController | undefined;
+onScopeDispose(() => {
+  requestVersion++;
+  searchController?.abort();
+  recordsController?.abort();
+});
 
 const now = new Date();
 const issueDate = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
@@ -242,10 +256,15 @@ const issueDate = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate(
 watch(
   () => args.ids.join(','),
   async (value) => {
-    const selectedIds = printData.value.map((record) => record.id).join(',');
-    if (value === selectedIds) return;
-
+    recordsController?.abort();
+    recordsController = new AbortController();
     const currentVersion = ++requestVersion;
+    const selectedIds = printData.value.map((record) => record.id).join(',');
+    if (value === selectedIds) {
+      printLoading.value = false;
+      return;
+    }
+
     printData.value = [];
     error.value = '';
     printLoading.value = Boolean(value);
@@ -267,7 +286,9 @@ watch(
 
     const uniqueIds = [...new Set(ids)];
     try {
-      const results = await Promise.all(uniqueIds.map(selectCommunicationLogById));
+      const results = await Promise.all(
+        uniqueIds.map((id) => selectCommunicationLogById(id, recordsController?.signal))
+      );
       if (currentVersion !== requestVersion) return;
 
       const missingIds = uniqueIds.filter((_, index) => results[index] === null);
@@ -326,7 +347,8 @@ watch(
   () => args.search,
   () => {
     void searchLogs();
-  }
+  },
+  { immediate: true }
 );
 
 function highlightSearchResults(): void {

@@ -29,16 +29,18 @@
           :key="record.id"
           v-url-hash-active="rowIdPrefix ? `${rowIdPrefix}${record.id}` : undefined"
         >
-          <td>{{ record.id }}</td>
-          <td>{{ record.sequenceNumber }}</td>
-          <td>{{ record.time }}</td>
+          <td class="data-mono">{{ record.id }}</td>
+          <td class="data-mono">{{ record.sequenceNumber }}</td>
+          <td class="data-mono">{{ record.time }}</td>
           <td v-if="showCallsign">
-            <slot name="callsign" :record="record">{{ record.callsign }}</slot>
+            <slot name="callsign" :record="record">
+              <span class="data-mono">{{ record.callsign }}</span>
+            </slot>
           </td>
-          <td>{{ record.frequency.toFixed(3) }}</td>
+          <td class="data-mono">{{ record.frequency.toFixed(3) }}</td>
           <td>{{ record.mode }}</td>
-          <td>{{ record.rxReport }}</td>
-          <td>{{ record.txReport }}</td>
+          <td class="data-mono">{{ record.rxReport }}</td>
+          <td class="data-mono">{{ record.txReport }}</td>
           <td v-if="showQslStatus">{{ record.qslReceived ? '是' : '-' }}</td>
           <td v-if="showQslStatus">{{ record.qslSent ? '是' : '-' }}</td>
           <td v-if="showAddress">{{ record.hasAddress ? '是' : '-' }}</td>

@@ -1,5 +1,11 @@
 <template>
-  时间：<input v-url-hash-focus="props.id" type="datetime-local" v-model="htmlInputValue" /> 时区：
+  时间：<input
+    v-url-hash-focus="props.id"
+    class="data-mono"
+    type="datetime-local"
+    v-model="htmlInputValue"
+  />
+  时区：
   <k-input-timezone-raw v-model="timezone" :id="props.timezoneId" />
   <br />
   <div>UTC: {{ modelValue }}</div>

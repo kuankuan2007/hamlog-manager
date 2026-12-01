@@ -8,7 +8,13 @@
       </p>
       <p>
         邮箱：
-        <input v-url-hash-focus="'email'" v-model="args.email" type="email" required />
+        <input
+          v-url-hash-focus="'email'"
+          class="data-mono"
+          v-model="args.email"
+          type="email"
+          required
+        />
       </p>
       <p>来源：<strong>manual</strong></p>
       <p>

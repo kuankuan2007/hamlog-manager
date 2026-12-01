@@ -64,6 +64,7 @@
     </ul>
     <input
       v-url-hash-focus="props.id"
+      class="data-mono"
       type="text"
       v-model="inputValue"
       :placeholder="props.placeholder"

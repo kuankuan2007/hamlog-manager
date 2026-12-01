@@ -7,6 +7,7 @@
         收件日期：
         <input
           v-url-hash-focus="'received-at'"
+          class="data-mono"
           v-model="args.receivedAt"
           type="date"
           name="receivedAt"

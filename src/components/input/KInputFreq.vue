@@ -1,5 +1,12 @@
 <template>
-  <input v-url-hash-focus="props.id" type="number" v-model="inputValue" step="0.001" /> MHZ
+  <input
+    v-url-hash-focus="props.id"
+    class="data-mono"
+    type="number"
+    v-model="inputValue"
+    step="0.001"
+  />
+  MHZ
 </template>
 <script setup lang="ts">
 import { defaultValue } from '@/config';

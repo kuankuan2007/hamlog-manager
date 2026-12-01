@@ -1,5 +1,6 @@
 @use '@/assets/fontello/font-defines.scss' as *;
-@use '@/assets/fonts/font-defines.scss' as *;
+@use '@/assets/fonts/font-faces.scss';
+@use '@/assets/fonts/font-defines.scss' as fonts;
 body {
   margin: 0;
   padding: 0;
@@ -52,6 +53,14 @@ body {
         color: theme.mix('color', 'active-color', 50%);
       }
     }
+  }
+}
+.data-mono {
+  font-family: fonts.$font-data-mono;
+  font-variant-numeric: tabular-nums;
+  font-weight: 200;
+  &:is(h1, h2, h3, h4, h5, h6) {
+    font-weight: 700;
   }
 }
 a {

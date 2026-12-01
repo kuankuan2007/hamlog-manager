@@ -1,5 +1,10 @@
 <template>
-  <select v-url-hash-focus="props.id" v-model.number="timezoneResult" aria-label="时区">
+  <select
+    v-url-hash-focus="props.id"
+    class="data-mono"
+    v-model.number="timezoneResult"
+    aria-label="时区"
+  >
     <option v-for="timezone in timezones" :key="timezone" :value="timezone">
       {{ formatTimezone(timezone) }}
     </option>

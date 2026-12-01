@@ -10,6 +10,7 @@
         邮政编码：
         <input
           v-url-hash-focus="'postalCode'"
+          class="data-mono"
           type="text"
           name="postalCode"
           required

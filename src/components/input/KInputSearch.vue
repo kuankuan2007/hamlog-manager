@@ -2,7 +2,7 @@
   <div class="input-search" @keydown="handleKeyDown" ref="boxEle">
     <input
       v-url-hash-focus="props.id"
-      class="input-search-input"
+      class="input-search-input data-mono"
       type="text"
       v-model="modelValue"
       v-bind="$attrs"

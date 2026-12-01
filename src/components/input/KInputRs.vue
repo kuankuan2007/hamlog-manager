@@ -1,5 +1,10 @@
 <template>
-  <input v-url-hash-focus="props.id" v-model.number.lazy="inputValue" type="number" />
+  <input
+    v-url-hash-focus="props.id"
+    class="data-mono"
+    v-model.number.lazy="inputValue"
+    type="number"
+  />
 </template>
 <script setup lang="ts">
 import { vUrlHashFocus } from '@/scripts/url';

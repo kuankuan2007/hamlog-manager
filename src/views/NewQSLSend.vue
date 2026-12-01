@@ -7,6 +7,7 @@
         发送日期：
         <input
           v-url-hash-focus="'sent-at'"
+          class="data-mono"
           v-model="args.sentAt"
           type="date"
           name="sentAt"
@@ -17,6 +18,7 @@
         快递单号：
         <input
           v-url-hash-focus="'tracking-number'"
+          class="data-mono"
           v-model="args.trackingNumber"
           type="text"
           name="trackingNumber"

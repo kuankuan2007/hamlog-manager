@@ -42,13 +42,13 @@
                 <RouterLink
                   :to="`/callsign/${encodeURIComponent(address.callsign)}#address-id-${encodeURIComponent(address.updatedBy)}`"
                 >
-                  {{ address.callsign }}
+                  <span class="data-mono">{{ address.callsign }}</span>
                 </RouterLink>
               </td>
-              <td>{{ address.postalCode }}</td>
+              <td class="data-mono">{{ address.postalCode }}</td>
               <td>{{ address.address }}</td>
               <td>{{ address.recipientName ?? '—' }}</td>
-              <td>{{ address.updatedAt }}</td>
+              <td class="data-mono">{{ address.updatedAt }}</td>
               <td>{{ formatUpdatedBy(address.updatedBy) }}</td>
               <td>
                 <a

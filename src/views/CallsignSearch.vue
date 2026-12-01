@@ -24,7 +24,7 @@
       <h2 v-url-hash-active="'search-results'">搜索结果</h2>
       <ul class="result-list" v-if="searchResult.length > 0" ref="resultListEle">
         <li v-for="item in searchResult" :key="item.callsign">
-          <h3 v-url-hash-active="`search-results-${item.callsign}`" class="callsign-data">
+          <h3 v-url-hash-active="`search-results-${item.callsign}`" class="callsign-data data-mono">
             {{ item.callsign }}
           </h3>
           <p>
@@ -38,7 +38,7 @@
           </p>
           <CommunicationLogBasicTable :records="item.logs" time-field="time">
             <template #callsign="{ record }">
-              <span class="callsign-data">{{ record.callsign }}</span>
+              <span class="callsign-data data-mono">{{ record.callsign }}</span>
             </template>
           </CommunicationLogBasicTable>
         </li>

@@ -1,6 +1,6 @@
 # URL 状态与导航
 
-Web 的 URL 状态实现位于 `src/scripts/url/`，统一管理 query、路由导航和 hash 锚点。页面与组件从 `@/scripts/url` 导入公开 API；旧 query 模块已并入该模块，`src/scripts/urlArgs/index.ts` 仍保留兼容转发。
+Web 的 URL 状态实现位于 `src/scripts/url/`，统一管理 query、路由导航和 hash 锚点。页面与组件从 `@/scripts/url` 导入公开 API；旧 query 模块已并入该模块。
 
 ## URL 服务
 

@@ -39,7 +39,7 @@ import { vUrlHashFocus } from '@/scripts/urlHash';
 
 const args = getURLArgs({
   callsign: { type: 'string' },
-  sentAt: new DateTagField(getCurrentTimeTagString().slice(0, 10)),
+  sentAt: new DateTagField<false>(getCurrentTimeTagString().slice(0, 10)),
   trackingNumber: { type: 'string' },
 });
 const submitting = ref(false);

@@ -20,6 +20,7 @@ function unregisterActiveElement(element: HTMLElement): void {
 export function createActiveBehavior(element: HTMLElement): HashBehavior {
   let matchedId: string | undefined;
   let currentId: string | undefined;
+  const originalId = element.getAttribute('id');
   const frames = new Set<number>();
   registerActiveElement(element);
 
@@ -61,6 +62,11 @@ export function createActiveBehavior(element: HTMLElement): HashBehavior {
     destroy() {
       cancelFrames();
       matchedId = undefined;
+      element.classList.remove('url-hash-active', 'url-hash-keep');
+      if (currentId && element.id === currentId) {
+        if (originalId === null) element.removeAttribute('id');
+        else element.id = originalId;
+      }
       currentId = undefined;
       unregisterActiveElement(element);
     },

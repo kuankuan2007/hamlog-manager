@@ -72,8 +72,7 @@ import { selectAllAddresses } from '@/api/select';
 import type { Address } from '@schema/address';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { formatUpdatedBy } from '@/scripts/selfInfo';
-import { getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({ callsigns: { type: 'array' } });
 const addresses = ref<Address[]>([]);

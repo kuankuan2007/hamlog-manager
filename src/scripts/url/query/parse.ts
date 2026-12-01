@@ -41,12 +41,13 @@ export function serializeURLArgs<T extends URLArgsConfig>(
   values: URLArgs<T>,
   url: URL
 ): void {
+  const mutableValues = values as Record<string, unknown>;
   for (const key of Object.keys(config) as (keyof T)[]) {
     const field = fields[key];
-    field.value = values[key] as never;
+    field.value = mutableValues[key as string];
     url.searchParams.delete(key as string);
     const value = field.toURL();
-    values[key] = field.value as URLArgs<T>[typeof key];
+    mutableValues[key as string] = field.value;
     if (value) url.searchParams.set(key as string, value);
   }
 }

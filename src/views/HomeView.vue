@@ -28,7 +28,7 @@ import type { CommunicationLog } from '@schema/communicationLog';
 import CommunicationLogTable from '@/components/dataDisplay/CommunicationLogTable.vue';
 import { selectCommunicationLogs } from '@/api/select';
 import { broadcastEventCenter } from '@/scripts/broadcast';
-import { getURLArgs } from '@/scripts/urlArgs';
+import { getURLArgs } from '@/scripts/url';
 
 const args = getURLArgs({
   showCallsign: { type: 'choice', values: ['true', 'false'], default: 'true' },

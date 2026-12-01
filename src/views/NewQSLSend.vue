@@ -34,8 +34,7 @@ import { type CreateQSLSendInput, newQSLSend } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getCurrentTimeTagString } from '@util/time';
-import { DateTagField, getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { DateTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   callsign: { type: 'string' },

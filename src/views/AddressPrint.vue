@@ -20,7 +20,7 @@
 import type { Address } from '@schema/address';
 import { selectAddressesByCallsigns } from '@/api/select';
 import { selfInfoData } from '@/scripts/selfInfo';
-import { getURLArgs } from '@/scripts/urlArgs';
+import { getURLArgs } from '@/scripts/url';
 
 const args = getURLArgs({ callsigns: { type: 'array', readonly: true } });
 const error = ref<string>();

@@ -40,8 +40,7 @@ import { confirmQSLSend, type ConfirmQSLSendInput } from '@/api/update';
 import type { QSLSend } from '@schema/qsl';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getCurrentTimeTagString } from '@util/time';
-import { DateTagField, getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { DateTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   id: { type: 'number', integer: true, min: 1 },

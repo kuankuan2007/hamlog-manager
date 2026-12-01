@@ -196,8 +196,7 @@ import {
 import { highlight } from '@/scripts/searchHighlight';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { selfInfoData } from '@/scripts/selfInfo';
-import { getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus, vUrlHashActive } from '@/scripts/urlHash';
+import { getURLArgs, vUrlHashFocus, vUrlHashActive } from '@/scripts/url';
 
 const args = getURLArgs({
   ids: { type: 'array' },
@@ -315,7 +314,8 @@ watch(
   () => args.search,
   () => {
     void searchLogs();
-  }
+  },
+  { immediate: true }
 );
 
 function highlightSearchResults(): void {

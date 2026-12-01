@@ -25,7 +25,7 @@
 </template>
 <script setup lang="ts" generic="T extends { value: string }">
 import { highlight } from '@/scripts/searchHighlight.ts';
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { vUrlHashFocus } from '@/scripts/url';
 
 const modelValue = defineModel<string>();
 const props = withDefaults(

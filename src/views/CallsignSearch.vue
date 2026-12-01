@@ -54,8 +54,7 @@ import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { highlight } from '@/scripts/searchHighlight';
 import type { CommunicationLogSearchResult } from '@schema/communicationLog';
-import { getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashActive } from '@/scripts/urlHash';
+import { getURLArgs, vUrlHashActive } from '@/scripts/url';
 
 const args = getURLArgs({ query: { type: 'string' } });
 const searchResult = ref<CommunicationLogSearchResult[]>([]);

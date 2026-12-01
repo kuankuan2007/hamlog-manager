@@ -85,8 +85,7 @@ import { previewEmail, sendEmailRequest } from '@/api/email';
 import InputEmailList from '@/components/input/InputEmailList.vue';
 import type { SendEmailInput } from '@schema/email';
 import { defaultValue } from '@/config';
-import { getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus, vUrlHashActive } from '@/scripts/urlHash';
+import { getURLArgs, vUrlHashFocus, vUrlHashActive } from '@/scripts/url';
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router';
 import {
   createEmailContentId,

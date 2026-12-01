@@ -65,8 +65,7 @@ import {
   createEmailContentId,
   releaseEmailDraftLink,
 } from '@/scripts/sendEmail';
-import { getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashActive } from '@/scripts/urlHash';
+import { getURLArgs, vUrlHashActive } from '@/scripts/url';
 
 type PreparedSource =
   | { kind: 'qslSend'; record: QSLSend }

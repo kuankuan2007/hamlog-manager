@@ -54,8 +54,7 @@ import { selectAddressByCallsign } from '@/api/select';
 import { type CreateAddressRequest, newAddress } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
-import { getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   callsign: { type: 'string' },

@@ -7,9 +7,9 @@ const jiti = createJiti(import.meta.url, {
   alias: { '@util/time': new URL('../util/time.ts', import.meta.url).pathname },
 });
 const { createField, parseURLArgs, serializeURLArgs } = await jiti.import(
-  '../src/scripts/urlArgs/parse.ts'
+  '../src/scripts/url/query/parse.ts'
 );
-const { getURLArgs } = await jiti.import('../src/scripts/urlArgs/index.ts');
+const { getURLArgs } = await jiti.import('../src/scripts/url/query/index.ts');
 const { buildSendEmailHref, createEmailContentId, releaseEmailDraftLink, requestEmailDraft } =
   await jiti.import('../src/scripts/sendEmail.ts');
 
@@ -45,12 +45,16 @@ test('getURLArgs rejects calls outside a component scope', () => {
 test('readonly field instances and dynamic configs expose readonly types', () => {
   const filename = `${process.cwd().replaceAll('\\', '/')}/url-args-type-test.ts`;
   const source = `
-    import { DateTagField, getURLArgs } from './src/scripts/urlArgs/index';
+    import { DateTagField, getURLArgs } from './src/scripts/url/query/index';
     const editable = getURLArgs({ date: new DateTagField<false>() });
     editable.date = '2026-01-01';
     const readonly = getURLArgs({ date: new DateTagField({ readonly: true }) });
     // @ts-expect-error readonly field instances must prevent writes
     readonly.date = '2026-01-01';
+    const mixed = getURLArgs({ locked: { type: 'string', readonly: true }, editable: { type: 'string' } });
+    mixed.editable = 'allowed';
+    // @ts-expect-error only the locked field is readonly
+    mixed.locked = 'blocked';
     declare const dynamic: boolean;
     const uncertain = getURLArgs({ value: { type: 'string', readonly: dynamic } });
     // @ts-expect-error a dynamic readonly flag must be treated conservatively

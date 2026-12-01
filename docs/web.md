@@ -27,7 +27,9 @@ Web 客户端位于 `src/`，使用 Vue 3、Vue Router、Vite 和 Sass。入口 
 
 ## 页面行为
 
-除发送邮件页外，各页面通过 `src/scripts/urlArgs/` 的 `getURLArgs()` 管理可编辑状态，必须在组件 setup 作用域中调用。配置可使用 `{ type: 'string' | 'array' | 'number' | 'choice', default?: ... }`；`number` 支持整数和范围限制，`choice` 使用 `values` 限制候选值。所有字段可设 `readonly: true`；任一字段设为只读时，返回对象会被 Vue `readonly()` 包裹，应用代码不能修改它，但路由变化仍会更新其值。默认 Field 位于 `urlArgs/fields/`，其中 `DateTagField` 和 `DateTimeTagField` 分别严格处理 `yyyy-mm-dd` 与 `yyyy-mm-dd hh:mm`。可通过继承 `Field` 自定义解析和序列化规则并直接作为配置值传入；动态只读状态按只读类型处理。`string` 参数读取最后一个同名值，`array` 参数会合并重复参数及逗号分隔值并去重，默认数组仅在参数缺失时使用。表单、筛选和选择状态通过 Vue Router 同步到当前 URL；浏览器前进/后退及同页路由跳转也会更新页面状态。未由页面管理的 query 参数和 hash 会保留，默认表单值也会写入 URL。
+页面通过 `src/scripts/url/` 的 `getURLArgs()` 管理可编辑状态，`getURLArgs()` 必须在组件 setup 作用域调用；支持 `string`、`array`、`number`、`choice` 及自定义 `Field`，日期字段严格校验格式。每个字段可单独设置 `readonly: true`，只限制该调用者的字段，包括数组的原地修改；其他调用者仍可修改同名参数。多个调用者共享原始 query，各自按配置解析。数组合并重复参数和逗号分隔值并去重，缺失参数才使用默认值；空数组以空参数保存。默认值仅在读取时使用，不自动写入 URL。
+
+公共 URL 服务同步预期地址与 Vue Router；字段和数组修改立即对消费者可见，同一轮写入合并为一次 `replace`。外部导航或导航失败时以 Router 已确认的地址恢复状态；未管理的 query 参数和 hash 保留。应用内导航应使用 Router 或 URL 服务，直接调用浏览器 `history.pushState` / `replaceState` 不会通知 Router。hash 指令按目标 ID 管理聚焦或高亮；同名目标由后注册者接管并发出警告。
 
 ### 首页
 

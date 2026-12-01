@@ -6,7 +6,7 @@
   </select>
 </template>
 <script setup lang="ts">
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { vUrlHashFocus } from '@/scripts/url';
 
 const props = defineProps<{ id?: string }>();
 const timezoneResult = defineModel<number>('modelValue', { default: 0 });

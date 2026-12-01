@@ -33,7 +33,7 @@
 import type { Address } from '@schema/address';
 import getShowText from '@/scripts/showText';
 import { formatUpdatedBy } from '@/scripts/selfInfo';
-import { vUrlHashActive } from '@/scripts/urlHash';
+import { vUrlHashActive } from '@/scripts/url';
 
 defineProps<{
   records: Address[];

@@ -4,11 +4,12 @@ import '@kuankuan/assist-2026/init';
 
 import { createApp } from 'vue';
 import App from './App.vue';
-import router from './router';
+import router, { disposeURLService } from './router';
 
 const app = createApp(App);
 
 app.use(router);
+app.onUnmount(disposeURLService);
 
 console.log(`本项目为开源项目，详细信息参见: ${new URL('/about', location.origin).href}`);
 

@@ -88,6 +88,10 @@ export function createFocusBehavior(element: HTMLElement): HashBehavior {
     },
     destroy() {
       cleanup();
+      if (current) {
+        current.target.classList.remove('url-hash-focus', 'url-hash-keep');
+        if (current.target.id === current.id) restoreTargetId(current.target, current.originalId);
+      }
       current = undefined;
     },
   };

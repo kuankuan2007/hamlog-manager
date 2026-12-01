@@ -1,3 +1,5 @@
+import { decodeHashId } from './utils';
+
 export interface HashOwner {
   readonly element: HTMLElement;
   sync(hash: string): void;
@@ -23,5 +25,5 @@ export function releaseHashId(id: string, owner: HashOwner): void {
 }
 
 export function syncHashId(id: string, hash: string): void {
-  owners.get(id)?.sync(hash);
+  (owners.get(id) ?? owners.get(decodeHashId(id)))?.sync(hash);
 }

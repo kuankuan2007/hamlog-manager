@@ -74,8 +74,22 @@ export type FieldValue<T extends FieldConfig> =
               : Value | ''
             : never;
 
+type IsReadonly<T extends FieldConfig> = T extends { readonly isReadonly: infer Value }
+  ? true extends Value
+    ? true
+    : false
+  : T extends { readonly?: infer Value }
+    ? true extends Value
+      ? true
+      : false
+    : false;
+
 export type URLArgs<T extends URLArgsConfig> = {
-  -readonly [Key in keyof T]: FieldValue<T[Key]>;
+  -readonly [Key in keyof T as IsReadonly<T[Key]> extends true ? never : Key]: FieldValue<T[Key]>;
+} & {
+  readonly [
+    Key in keyof T as IsReadonly<T[Key]> extends true ? Key : never
+  ]: import('vue').DeepReadonly<FieldValue<T[Key]>>;
 };
 
 export type HasReadonlyField<T extends URLArgsConfig> = true extends {

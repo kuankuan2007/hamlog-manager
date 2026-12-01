@@ -2,7 +2,7 @@
   <input v-url-hash-focus="props.id" v-model.number.lazy="inputValue" type="number" />
 </template>
 <script setup lang="ts">
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { vUrlHashFocus } from '@/scripts/url';
 
 const props = defineProps<{ id?: string }>();
 const modelValue = defineModel<number>('modelValue', { default: 59 });

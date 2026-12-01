@@ -94,7 +94,7 @@ import type { Callsign2EmailResponse } from '@/api/schema';
 import { copyText } from '@kuankuan/assist-2026/utils/copyText';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { formatUpdatedBy } from '@/scripts/selfInfo';
-import { vUrlHashActive } from '@/scripts/urlHash';
+import { vUrlHashActive } from '@/scripts/url';
 
 const detail = ref<CallsignDetail | null>(null);
 const props = defineProps<{

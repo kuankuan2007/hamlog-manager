@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createJiti } from 'jiti';
+import { createRenderer, h, KeepAlive, nextTick, ref, withDirectives } from 'vue';
 
 const jiti = createJiti(import.meta.url);
-const { vUrlHashActive, vUrlHashFocus } = await jiti.import('../index.ts');
-const { installHashRouteSync } = await jiti.import('../routeSync.ts');
-const { claimHashId, releaseHashId, syncHashId } = await jiti.import('../registry.ts');
+const { vUrlHashActive, vUrlHashFocus } = await jiti.import('../src/scripts/url/hash/index.ts');
+const { installHashRouteSync } = await jiti.import('../src/scripts/url/hash/routeSync.ts');
+const { claimHashId, releaseHashId, syncHashId } = await jiti.import('../src/scripts/url/hash/registry.ts');
 
 const listeners = new Map();
 const frames = new Map();
@@ -191,6 +192,19 @@ test('failed navigation does not synchronize its target', () => {
   route.dispose();
 });
 
+test('encoded fragments match decoded IDs and tolerate invalid escapes', () => {
+  const route = routeSync();
+  const element = new TestElement();
+  setHash('#other');
+  mount(vUrlHashActive, element, '中文');
+  route.change('#other', '#%E4%B8%AD%E6%96%87');
+  assert.equal(element.classList.contains('url-hash-active'), true);
+  route.change('#%E4%B8%AD%E6%96%87', '#%invalid');
+  assert.equal(element.classList.contains('url-hash-active'), false);
+  unmount(vUrlHashActive, element);
+  route.dispose();
+});
+
 test('a queued scroll does not run after the element changes id', () => {
   const element = new TestElement();
   setHash('#old-id');
@@ -218,4 +232,39 @@ test('a later reentrant claim keeps ownership', () => {
   } finally {
     console.warn = warn;
   }
+});
+
+test('cached components release and reclaim hash targets on deactivation and activation', async () => {
+  let input;
+  const renderer = createRenderer({
+    createElement(tag) {
+      const element = new TestElement(tag === 'input');
+      if (tag === 'input') input = element;
+      return element;
+    },
+    createComment: () => new TestElement(),
+    createText: () => new TestElement(),
+    insert() {},
+    remove() {},
+    setText() {},
+    setElementText() {},
+    patchProp() {},
+    parentNode: () => null,
+    nextSibling: () => null,
+  });
+  const visible = ref(true);
+  const child = { render: () => withDirectives(h('input'), [[vUrlHashFocus, 'cached-target']]) };
+  const app = renderer.createApp({
+    render: () => h(KeepAlive, null, { default: () => (visible.value ? h(child) : h('div')) }),
+  });
+  setHash('#other');
+  app.mount(new TestElement());
+  assert.equal(input.id, 'cached-target');
+  visible.value = false;
+  await nextTick();
+  assert.equal(input.id, '');
+  visible.value = true;
+  await nextTick();
+  assert.equal(input.id, 'cached-target');
+  app.unmount();
 });

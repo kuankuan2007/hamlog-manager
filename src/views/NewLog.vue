@@ -43,8 +43,7 @@ import { getCurrentTimeTagString, getLocalTimeZoneOffsetHours } from '@util/time
 import { type CreateCommunicationLogInput, newCommunicationLog } from '@/api/update';
 import { defaultValue } from '@/config';
 import { broadcastEventCenter } from '@/scripts/broadcast';
-import { DateTimeTagField, getURLArgs } from '@/scripts/urlArgs';
-import { vUrlHashFocus } from '@/scripts/urlHash';
+import { DateTimeTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
 
 const args = getURLArgs({
   callsign: { type: 'string' },

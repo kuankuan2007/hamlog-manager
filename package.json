@@ -17,8 +17,8 @@
     "test:url-core": "node --test tests/url-core.test.mjs",
     "lint": "oxlint .",
     "lint:fix": "oxlint --fix .",
-    "format": "oxfmt src/",
-    "format:check": "oxfmt --check src/",
+    "format": "oxfmt src/ server/ schema/ util/ tests/",
+    "format:check": "oxfmt --check src/ server/ schema/ util/ tests/",
     "load-fontello": "load-fontello",
     "server-build": "rolldown --config rolldown.config.server.ts",
     "server-start": "rolldown --config rolldown.config.server.ts && node server-dist/index.js"

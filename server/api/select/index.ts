@@ -6,7 +6,7 @@ import {
 } from './address';
 import { SelectCallsignDetailRouter } from './callsignDetail';
 import {
-	SearchCommunicationLogBasicsRouter,
+  SearchCommunicationLogBasicsRouter,
   SelectCommunicationLogByIdRouter,
   SelectCommunicationLogBasicsByCallsignRouter,
   SelectCommunicationLogsByCallsignRouter,
@@ -49,4 +49,3 @@ SelectRouter.addRouter(SelectQSLSendsRouter);
 SelectRouter.addRouter(SelectQSLSendsByCallsignsRouter);
 SelectRouter.addRouter(SelectQSLSendByIdRouter);
 SelectRouter.addRouter(SelectQSLSendsByCallsignRouter);
-

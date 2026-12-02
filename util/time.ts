@@ -34,7 +34,6 @@ export function plainDateTimeToDateTagString(dt: Temporal.PlainDateTime): string
   return `${String(dt.year).padStart(4, '0')}-${pad2(dt.month)}-${pad2(dt.day)}`;
 }
 
-
 export function getCurrentTimeTagString(): string {
   const now = Temporal.Now.instant().toZonedDateTimeISO('UTC').toPlainDateTime();
   return plainDateTimeToTimeTagString(now);

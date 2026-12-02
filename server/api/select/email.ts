@@ -27,15 +27,16 @@ export const SelectCallsignByEmailRouter = new Router({
     }
 
     const cache = await selectLatestCallsignByEmail(email);
-    const response: Email2CallsignResponse = cache === null
-      ? { email, callsign: null }
-      : {
-          email: cache.email,
-          callsign: cache.callsign,
-          updatedBy: cache.updatedBy,
-          comeFrom: cache.provider,
-          lastUpdate: cache.updatedAt,
-        };
+    const response: Email2CallsignResponse =
+      cache === null
+        ? { email, callsign: null }
+        : {
+            email: cache.email,
+            callsign: cache.callsign,
+            updatedBy: cache.updatedBy,
+            comeFrom: cache.provider,
+            lastUpdate: cache.updatedAt,
+          };
     ctx.data = response;
   },
 });

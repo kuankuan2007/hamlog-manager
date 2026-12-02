@@ -1,4 +1,4 @@
-import Router from "@kuankuan/k-server";
+import Router from '@kuankuan/k-server';
 
 export const AutoRouter = new Router({
   matcher: 'auto',

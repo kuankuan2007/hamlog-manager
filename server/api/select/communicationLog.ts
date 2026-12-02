@@ -1,6 +1,6 @@
 import Router from '@kuankuan/k-server';
 import {
-	type CommunicationLogFilters,
+  type CommunicationLogFilters,
   searchCommunicationLogBasics,
   selectCommunicationLogById,
   selectCommunicationLogBasicsByCallsign,
@@ -27,9 +27,7 @@ function getCommunicationLogFilters(searchParams: URLSearchParams): Communicatio
     qslSent: getBooleanFilter(searchParams.get('qslSent')),
     qslReceived: getBooleanFilter(searchParams.get('qslReceived')),
     hasAddress: getBooleanFilter(searchParams.get('hasAddress')),
-    deduplicateCallsigns: getBooleanFilter(
-      searchParams.get('deduplicateCallsigns')
-    ),
+    deduplicateCallsigns: getBooleanFilter(searchParams.get('deduplicateCallsigns')),
   };
 }
 
@@ -52,7 +50,9 @@ export const SelectCommunicationLogByIdRouter = new Router({
   matcher: (pathname) => /^\/communication-log\/id\/\d+$/.test(pathname),
   name: 'communication-log-by-id',
   onRootMatch: async (request, _response, ctx) => {
-    const id = Number(request.ourl.pathname.match(/^\/api\/select\/communication-log\/id\/(\d+)$/)?.[1]);
+    const id = Number(
+      request.ourl.pathname.match(/^\/api\/select\/communication-log\/id\/(\d+)$/)?.[1]
+    );
     ctx.data = await selectCommunicationLogById(id);
   },
 });
@@ -84,9 +84,6 @@ export const SearchCommunicationLogBasicsRouter = new Router({
       ctx.data = [];
       return;
     }
-    ctx.data = await searchCommunicationLogBasics(
-      query
-    );
+    ctx.data = await searchCommunicationLogBasics(query);
   },
 });
-

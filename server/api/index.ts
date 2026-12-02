@@ -1,12 +1,12 @@
-import { Router } from "@kuankuan/k-server";
-import { SelectRouter } from "./select";
-import { UpdateRouter } from "./update";
-import { AutoRouter } from "./auto";
+import { Router } from '@kuankuan/k-server';
+import { SelectRouter } from './select';
+import { UpdateRouter } from './update';
+import { AutoRouter } from './auto';
 import { EmailRouter } from './email';
 
 const ApiRouter = new Router({
-  matcher: "api",
-  name: "api",
+  matcher: 'api',
+  name: 'api',
 });
 
 ApiRouter.addRouter(SelectRouter);

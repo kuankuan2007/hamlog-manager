@@ -1,9 +1,5 @@
 import { Router, Statue } from '@kuankuan/k-server';
-import {
-  doneStatue,
-  emailSendFailedStatue,
-  invalidInputStatue,
-} from '@server/api/status';
+import { doneStatue, emailSendFailedStatue, invalidInputStatue } from '@server/api/status';
 import { sendEmail } from '@server/email/send';
 import {
   formatSendEmailInputErrors,

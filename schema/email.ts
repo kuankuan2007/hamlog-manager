@@ -1,5 +1,5 @@
 export const callsign2EmailModes = ['auto', 'cache', 'fallback', 'realtime'] as const;
-export type Callsign2EmailMode = typeof callsign2EmailModes[number];
+export type Callsign2EmailMode = (typeof callsign2EmailModes)[number];
 
 export interface ManualEmailInput {
   callsign: string;

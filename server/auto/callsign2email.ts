@@ -39,9 +39,7 @@ export enum EmailError {
   NoEmailFound = 2,
 }
 
-export type Callsign2EmailResult =
-  | { ok: true; email: string }
-  | { ok: false; reason: EmailError };
+export type Callsign2EmailResult = { ok: true; email: string } | { ok: false; reason: EmailError };
 
 export async function callsign2email(callsign: string): Promise<Callsign2EmailResult> {
   emailLogger.debug(`Fetching email for callsign: ${callsign}`);

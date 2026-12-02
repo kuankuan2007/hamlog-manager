@@ -6,7 +6,7 @@ import { Statue } from '@kuankuan/k-server';
  * 响应状态为 200，消息为 Done，响应标记为成功。
  */
 export function doneStatue(): Statue {
-	return new Statue(200, 'Done', true);
+  return new Statue(200, 'Done', true);
 }
 
 /**
@@ -15,7 +15,7 @@ export function doneStatue(): Statue {
  * 响应状态为 10001，消息说明具体无效字段或格式，响应标记为失败。
  */
 export function invalidInputStatue(message: string): Statue {
-	return new Statue(10001, message, false);
+  return new Statue(10001, message, false);
 }
 
 /**
@@ -24,7 +24,7 @@ export function invalidInputStatue(message: string): Statue {
  * 响应状态为 10002，消息包含未找到记录的 ID，响应标记为失败。
  */
 export function qslSendNotFoundStatue(message: string): Statue {
-	return new Statue(10002, message, false);
+  return new Statue(10002, message, false);
 }
 
 /**
@@ -33,5 +33,5 @@ export function qslSendNotFoundStatue(message: string): Statue {
  * 响应状态为 10003，消息说明失败原因，响应标记为失败。
  */
 export function emailSendFailedStatue(message: string): Statue {
-	return new Statue(10003, message, false);
+  return new Statue(10003, message, false);
 }

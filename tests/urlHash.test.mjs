@@ -6,7 +6,9 @@ import { createRenderer, h, KeepAlive, nextTick, ref, withDirectives } from 'vue
 const jiti = createJiti(import.meta.url);
 const { vUrlHashActive, vUrlHashFocus } = await jiti.import('../src/scripts/url/hash/index.ts');
 const { installHashRouteSync } = await jiti.import('../src/scripts/url/hash/routeSync.ts');
-const { claimHashId, releaseHashId, syncHashId } = await jiti.import('../src/scripts/url/hash/registry.ts');
+const { claimHashId, releaseHashId, syncHashId } = await jiti.import(
+  '../src/scripts/url/hash/registry.ts'
+);
 
 const listeners = new Map();
 const frames = new Map();

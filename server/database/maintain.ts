@@ -1,17 +1,17 @@
 import { all, get, run } from './index';
 
 interface SequenceNumberState {
-	mismatchedRows: number;
-	maximumSequenceNumber: number;
-	totalRows: number;
+  mismatchedRows: number;
+  maximumSequenceNumber: number;
+  totalRows: number;
 }
 
 interface ForeignKeyMaintenanceRow {
-	id: number;
-	qslSendId: number | null;
-	expectedQslSendId: number | null;
-	qslReceiveId: number | null;
-	expectedQslReceiveId: number | null;
+  id: number;
+  qslSendId: number | null;
+  expectedQslSendId: number | null;
+  qslReceiveId: number | null;
+  expectedQslReceiveId: number | null;
 }
 
 /**
@@ -20,10 +20,10 @@ interface ForeignKeyMaintenanceRow {
  * @returns The number of rows whose sequence number was inconsistent.
  */
 export async function maintainCommunicationLogSequenceNumbers(): Promise<number> {
-	await run('BEGIN IMMEDIATE');
+  await run('BEGIN IMMEDIATE');
 
-	try {
-		const state = await get<SequenceNumberState>(`
+  try {
+    const state = await get<SequenceNumberState>(`
 			WITH numbered AS (
 				SELECT id, ROW_NUMBER() OVER (ORDER BY time ASC, id ASC) AS expectedSequenceNumber
 				FROM communication_logs
@@ -37,16 +37,16 @@ export async function maintainCommunicationLogSequenceNumbers(): Promise<number>
 			FROM communication_logs
 			JOIN numbered ON numbered.id = communication_logs.id
 		`);
-		if (state === undefined) {
-			throw new Error('Unable to inspect communication log sequence numbers');
-		}
+    if (state === undefined) {
+      throw new Error('Unable to inspect communication log sequence numbers');
+    }
 
-		if (state.mismatchedRows > 0) {
-			// Move every value outside both the old and final ranges first so the
-			// unique index cannot be violated while rows exchange sequence numbers.
-			const offset = Math.max(state.maximumSequenceNumber, state.totalRows) + 1;
-			await run(
-				`WITH numbered AS (
+    if (state.mismatchedRows > 0) {
+      // Move every value outside both the old and final ranges first so the
+      // unique index cannot be violated while rows exchange sequence numbers.
+      const offset = Math.max(state.maximumSequenceNumber, state.totalRows) + 1;
+      await run(
+        `WITH numbered AS (
 					SELECT id, ROW_NUMBER() OVER (ORDER BY time ASC, id ASC) AS expectedSequenceNumber
 					FROM communication_logs
 				)
@@ -56,17 +56,17 @@ export async function maintainCommunicationLogSequenceNumbers(): Promise<number>
 					FROM numbered
 					WHERE numbered.id = communication_logs.id
 				)`,
-				[offset]
-			);
-			await run('UPDATE communication_logs SET sequence_number = sequence_number - ?', [offset]);
-		}
+        [offset]
+      );
+      await run('UPDATE communication_logs SET sequence_number = sequence_number - ?', [offset]);
+    }
 
-		await run('COMMIT');
-		return state.mismatchedRows;
-	} catch (error) {
-		await run('ROLLBACK');
-		throw error;
-	}
+    await run('COMMIT');
+    return state.mismatchedRows;
+  } catch (error) {
+    await run('ROLLBACK');
+    throw error;
+  }
 }
 
 /**
@@ -78,10 +78,10 @@ export async function maintainCommunicationLogSequenceNumbers(): Promise<number>
  * QSL receive is updated and counted as one fix.
  */
 export async function maintainCommunicationLogForeignKeys(): Promise<number> {
-	await run('BEGIN IMMEDIATE');
+  await run('BEGIN IMMEDIATE');
 
-	try {
-		const rows = await all<ForeignKeyMaintenanceRow>(`
+  try {
+    const rows = await all<ForeignKeyMaintenanceRow>(`
 			SELECT
 				log.id,
 				log.qsl_send_id AS qslSendId,
@@ -104,32 +104,28 @@ export async function maintainCommunicationLogForeignKeys(): Promise<number> {
 			ORDER BY log.id ASC
 		`);
 
-		let fixed = 0;
-		for (const row of rows) {
-			const qslSendNeedsUpdate = row.qslSendId !== row.expectedQslSendId;
-			const qslReceiveNeedsUpdate = row.qslReceiveId !== row.expectedQslReceiveId;
+    let fixed = 0;
+    for (const row of rows) {
+      const qslSendNeedsUpdate = row.qslSendId !== row.expectedQslSendId;
+      const qslReceiveNeedsUpdate = row.qslReceiveId !== row.expectedQslReceiveId;
 
-			if (!qslSendNeedsUpdate && !qslReceiveNeedsUpdate) {
-				continue;
-			}
+      if (!qslSendNeedsUpdate && !qslReceiveNeedsUpdate) {
+        continue;
+      }
 
-			await run(
-				`UPDATE communication_logs
+      await run(
+        `UPDATE communication_logs
 				 SET qsl_send_id = ?, qsl_receive_id = ?
 				 WHERE id = ?`,
-				[
-					row.expectedQslSendId,
-					row.expectedQslReceiveId,
-					row.id,
-				]
-			);
-			fixed += 1;
-		}
+        [row.expectedQslSendId, row.expectedQslReceiveId, row.id]
+      );
+      fixed += 1;
+    }
 
-		await run('COMMIT');
-		return fixed;
-	} catch (error) {
-		await run('ROLLBACK');
-		throw error;
-	}
+    await run('COMMIT');
+    return fixed;
+  } catch (error) {
+    await run('ROLLBACK');
+    throw error;
+  }
 }

@@ -80,26 +80,24 @@ const initialDatabaseScript = `
  * created file is removed again when the script fails.
  */
 export async function createInitialDatabase(): Promise<void> {
-	await mkdir(dirname(databasePath), { recursive: true });
+  await mkdir(dirname(databasePath), { recursive: true });
 
-	const database = new sqlite3.Database(databasePath);
-	const closeDatabase = () =>
-		new Promise<void>((resolvePromise) => {
-			database.close(() => resolvePromise());
-		});
+  const database = new sqlite3.Database(databasePath);
+  const closeDatabase = () =>
+    new Promise<void>((resolvePromise) => {
+      database.close(() => resolvePromise());
+    });
 
-	try {
-		await new Promise<void>((resolvePromise, reject) => {
-			database.exec(initialDatabaseScript, (error) =>
-				error ? reject(error) : resolvePromise()
-			);
-		});
-		await closeDatabase();
-	} catch (error) {
-		await closeDatabase();
-		await rm(databasePath, { force: true });
-		await rm(`${databasePath}-shm`, { force: true });
-		await rm(`${databasePath}-wal`, { force: true });
-		throw error;
-	}
+  try {
+    await new Promise<void>((resolvePromise, reject) => {
+      database.exec(initialDatabaseScript, (error) => (error ? reject(error) : resolvePromise()));
+    });
+    await closeDatabase();
+  } catch (error) {
+    await closeDatabase();
+    await rm(databasePath, { force: true });
+    await rm(`${databasePath}-shm`, { force: true });
+    await rm(`${databasePath}-wal`, { force: true });
+    throw error;
+  }
 }

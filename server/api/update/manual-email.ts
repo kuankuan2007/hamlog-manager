@@ -17,7 +17,9 @@ export const manualEmailRouter = new Router({
 
     const input = (await req.json()) as ManualEmailInput;
     if (!validateManualEmailInput(input)) {
-      ctx.statue = invalidInputStatue(formatManualEmailInputErrors(validateManualEmailInput.errors));
+      ctx.statue = invalidInputStatue(
+        formatManualEmailInputErrors(validateManualEmailInput.errors)
+      );
       return;
     }
 

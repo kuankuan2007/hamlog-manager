@@ -95,18 +95,18 @@ export const CreateCommunicationLogInputSchema = {
 };
 
 export interface CommunicationLogBasic {
-	date: string;
-	callsign: string;
-	frequency: number;
+  date: string;
+  callsign: string;
+  frequency: number;
 }
 
 export interface CommunicationLogSearchBasic {
-	callsign: string;
-	time: string;
-	frequency: number;
+  callsign: string;
+  time: string;
+  frequency: number;
 }
 
 export interface CommunicationLogSearchResult {
-	callsign: string;
-	logs: CommunicationLogSearchBasic[];
+  callsign: string;
+  logs: CommunicationLogSearchBasic[];
 }

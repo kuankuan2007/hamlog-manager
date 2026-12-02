@@ -32,7 +32,8 @@ function normalizeHostAndPort(config: SmtpConfig): { host: string; port?: number
   }
 
   const lastColon = host.lastIndexOf(':');
-  const hasExplicitPort = lastColon > -1 && !host.includes(']') && host.slice(lastColon + 1).trim() !== '';
+  const hasExplicitPort =
+    lastColon > -1 && !host.includes(']') && host.slice(lastColon + 1).trim() !== '';
   if (hasExplicitPort) {
     const parsedPort = Number(host.slice(lastColon + 1));
     if (Number.isInteger(parsedPort) && parsedPort > 0 && parsedPort < 65536) {
@@ -99,11 +100,11 @@ export async function renderEmailTemplate(input: SendEmailInput): Promise<string
       myPhoto: await getPhotoDataUrl(),
       emailSignature: {
         main: selfInfo.callsign,
-        part1: "中国业余无线电台",
-        part2: "Individual Amateur Radio Station OF P.R China",
-        ...(selfInfo.emailSignature),
+        part1: '中国业余无线电台',
+        part2: 'Individual Amateur Radio Station OF P.R China',
+        ...selfInfo.emailSignature,
       },
-    }
+    },
   });
 }
 

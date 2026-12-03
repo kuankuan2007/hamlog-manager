@@ -55,6 +55,7 @@ async function loadPrintData(): Promise<void> {
 watch(() => args.callsigns, loadPrintData, { immediate: true, deep: true });
 </script>
 <style scoped lang="scss">
+@use '@/assets/fonts/font-defines.scss' as fonts;
 .address-list {
   list-style: none;
   padding: 0;
@@ -62,10 +63,7 @@ watch(() => args.callsigns, loadPrintData, { immediate: true, deep: true });
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.3cm;
-  font-family:
-    Fira Code,
-    'Alibaba PuHuiTi 3.0',
-    sans-serif;
+  font-family: fonts.$font-data-mono-chinese;
   justify-items: center;
   align-items: center;
   .address-item {

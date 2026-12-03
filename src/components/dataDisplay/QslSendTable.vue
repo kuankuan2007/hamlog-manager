@@ -18,13 +18,13 @@
           :key="record.id"
           v-url-hash-active="`qsl-send-id-${record.id}`"
         >
-          <td class="data-mono">{{ record.id }}</td>
-          <td class="data-mono">{{ record.callsign }}</td>
-          <td class="data-mono">{{ record.sentAt }}</td>
-          <td class="data-mono">{{ record.confirmedAt ?? '—' }}</td>
-          <td>{{ formatStatusValue(record.status) }}</td>
-          <td class="data-mono">{{ record.trackingNumber ?? '—' }}</td>
-          <td v-if="showActions">
+          <td class="data-mono align-right">{{ record.id }}</td>
+          <td class="data-mono align-left">{{ record.callsign }}</td>
+          <td class="data-mono align-right">{{ record.sentAt }}</td>
+          <td class="data-mono align-right">{{ record.confirmedAt ?? '—' }}</td>
+          <td class="align-center">{{ formatStatusValue(record.status) }}</td>
+          <td class="data-mono align-left">{{ record.trackingNumber ?? '—' }}</td>
+          <td v-if="showActions" class="align-left">
             <DataActionBar :actions="getActions(record)" />
           </td>
         </tr>

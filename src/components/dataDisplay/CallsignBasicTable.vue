@@ -11,10 +11,10 @@
       </thead>
       <tbody>
         <tr>
-          <td class="data-mono">{{ record.callsign }}</td>
-          <td class="data-mono">{{ record.communicationCount }}</td>
-          <td class="data-mono">{{ record.lastCommunicationAt ?? '—' }}</td>
-          <td class="data-mono">{{ record.firstCommunicationAt ?? '—' }}</td>
+          <td class="data-mono align-left">{{ record.callsign }}</td>
+          <td class="data-mono align-right">{{ record.communicationCount }}</td>
+          <td class="data-mono align-right">{{ record.lastCommunicationAt ?? '—' }}</td>
+          <td class="data-mono align-right">{{ record.firstCommunicationAt ?? '—' }}</td>
         </tr>
       </tbody>
     </table>

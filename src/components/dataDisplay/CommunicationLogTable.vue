@@ -19,7 +19,9 @@
           <th>{{ getShowText('rx') }}</th>
           <th>{{ getShowText('tx') }}</th>
 
-          <th rowspan="2" v-if="showQslStatus">{{ getShowText('received') }}</th>
+          <th rowspan="2" v-if="showQslStatus">
+            {{ getShowText('received') }}
+          </th>
           <th rowspan="2" v-if="showQslStatus">{{ getShowText('sent') }}</th>
         </tr>
       </thead>
@@ -29,23 +31,23 @@
           :key="record.id"
           v-url-hash-active="rowIdPrefix ? `${rowIdPrefix}${record.id}` : undefined"
         >
-          <td class="data-mono">{{ record.id }}</td>
-          <td class="data-mono">{{ record.sequenceNumber }}</td>
-          <td class="data-mono">{{ record.time }}</td>
-          <td v-if="showCallsign">
+          <td class="data-mono align-right">{{ record.id }}</td>
+          <td class="data-mono align-right">{{ record.sequenceNumber }}</td>
+          <td class="data-mono align-right">{{ record.time }}</td>
+          <td v-if="showCallsign" class="align-left">
             <slot name="callsign" :record="record">
               <span class="data-mono">{{ record.callsign }}</span>
             </slot>
           </td>
-          <td class="data-mono">{{ record.frequency.toFixed(3) }}</td>
-          <td>{{ record.mode }}</td>
-          <td class="data-mono">{{ record.rxReport }}</td>
-          <td class="data-mono">{{ record.txReport }}</td>
-          <td v-if="showQslStatus">{{ record.qslReceived ? '是' : '-' }}</td>
-          <td v-if="showQslStatus">{{ record.qslSent ? '是' : '-' }}</td>
-          <td v-if="showAddress">{{ record.hasAddress ? '是' : '-' }}</td>
-          <td v-if="showSummary">{{ record.summary ?? '—' }}</td>
-          <td v-if="showActions">
+          <td class="data-mono align-right">{{ record.frequency.toFixed(3) }}</td>
+          <td class="align-center">{{ record.mode }}</td>
+          <td class="data-mono align-left">{{ record.rxReport }}</td>
+          <td class="data-mono align-left">{{ record.txReport }}</td>
+          <td v-if="showQslStatus" class="align-center">{{ record.qslReceived ? '是' : '-' }}</td>
+          <td v-if="showQslStatus" class="align-center">{{ record.qslSent ? '是' : '-' }}</td>
+          <td v-if="showAddress" class="align-center">{{ record.hasAddress ? '是' : '-' }}</td>
+          <td v-if="showSummary" class="align-right">{{ record.summary ?? '—' }}</td>
+          <td v-if="showActions" class="align-left">
             <DataActionBar :actions="getActions(record)" />
           </td>
         </tr>

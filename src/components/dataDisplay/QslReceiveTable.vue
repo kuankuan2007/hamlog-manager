@@ -15,10 +15,10 @@
           :key="record.id"
           v-url-hash-active="`qsl-receive-id-${record.id}`"
         >
-          <td class="data-mono">{{ record.id }}</td>
-          <td class="data-mono">{{ record.callsign }}</td>
-          <td class="data-mono">{{ record.receivedAt }}</td>
-          <td v-if="showActions">
+          <td class="data-mono align-right">{{ record.id }}</td>
+          <td class="data-mono align-left">{{ record.callsign }}</td>
+          <td class="data-mono align-right">{{ record.receivedAt }}</td>
+          <td v-if="showActions" class="align-left">
             <DataActionBar :actions="getActions(record)" />
           </td>
         </tr>

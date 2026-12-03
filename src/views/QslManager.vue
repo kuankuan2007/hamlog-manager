@@ -44,19 +44,19 @@
             </thead>
             <tbody>
               <tr v-for="record in unsentQSLLogs" :key="record.id">
-                <td>
+                <td class="align-left">
                   <RouterLink
                     :to="`/callsign/${encodeURIComponent(record.callsign)}#log-id-${record.id}`"
                   >
                     <span class="data-mono">{{ record.callsign }}</span>
                   </RouterLink>
                 </td>
-                <td class="data-mono">{{ record.time }}</td>
-                <td class="data-mono">{{ record.frequency }}</td>
-                <td class="data-mono">{{ record.rxReport }}</td>
-                <td class="data-mono">{{ record.txReport }}</td>
-                <td>{{ formatUnsentType(record.reason) }}</td>
-                <td>
+                <td class="data-mono align-right">{{ record.time }}</td>
+                <td class="data-mono align-right">{{ record.frequency }}</td>
+                <td class="data-mono align-left">{{ record.rxReport }}</td>
+                <td class="data-mono align-left">{{ record.txReport }}</td>
+                <td class="align-center">{{ formatUnsentType(record.reason) }}</td>
+                <td class="align-left">
                   <a
                     :href="`/new-qsl-send?callsign=${encodeURIComponent(record.callsign)}#sent-at`"
                     target="_blank"

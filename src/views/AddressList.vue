@@ -25,7 +25,7 @@
           </thead>
           <tbody>
             <tr v-for="(address, index) in addresses" :key="address.callsign + address.updatedBy">
-              <td>
+              <td class="align-center">
                 <input
                   v-url-hash-focus="
                     index === 0
@@ -38,19 +38,19 @@
                   :value="address.callsign"
                 />
               </td>
-              <td>
+              <td class="align-left">
                 <RouterLink
                   :to="`/callsign/${encodeURIComponent(address.callsign)}#address-id-${encodeURIComponent(address.updatedBy)}`"
                 >
                   <span class="data-mono">{{ address.callsign }}</span>
                 </RouterLink>
               </td>
-              <td class="data-mono">{{ address.postalCode }}</td>
-              <td>{{ address.address }}</td>
-              <td>{{ address.recipientName ?? '—' }}</td>
-              <td class="data-mono">{{ address.updatedAt }}</td>
-              <td>{{ formatUpdatedBy(address.updatedBy) }}</td>
-              <td>
+              <td class="data-mono align-left">{{ address.postalCode }}</td>
+              <td class="align-right">{{ address.address }}</td>
+              <td class="align-right">{{ address.recipientName ?? '—' }}</td>
+              <td class="data-mono align-right">{{ address.updatedAt }}</td>
+              <td class="align-left">{{ formatUpdatedBy(address.updatedBy) }}</td>
+              <td class="align-left">
                 <a
                   :href="`/edit-address?callsign=${encodeURIComponent(address.callsign)}#postal-code`"
                   target="_blank"

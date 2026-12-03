@@ -13,13 +13,13 @@
           v-for="(record, index) in records"
           :key="`${record.callsign}-${getTimeValue(record)}-${record.frequency}-${index}`"
         >
-          <td v-if="showCallsign">
+          <td v-if="showCallsign" class="align-left">
             <slot name="callsign" :record="record">
               <span class="data-mono">{{ record.callsign }}</span>
             </slot>
           </td>
-          <td class="data-mono">{{ getTimeValue(record) }}</td>
-          <td class="data-mono">{{ record.frequency }}</td>
+          <td class="data-mono align-right">{{ getTimeValue(record) }}</td>
+          <td class="data-mono align-right">{{ record.frequency }}</td>
         </tr>
       </tbody>
     </table>

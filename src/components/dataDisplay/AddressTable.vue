@@ -17,12 +17,12 @@
           :key="record.callsign + record.updatedBy"
           v-url-hash-active="`address-id-${encodeURIComponent(record.updatedBy)}`"
         >
-          <td class="data-mono">{{ record.callsign }}</td>
-          <td class="data-mono">{{ record.postalCode }}</td>
-          <td>{{ record.address }}</td>
-          <td>{{ record.recipientName ?? '—' }}</td>
-          <td class="data-mono">{{ record.updatedAt }}</td>
-          <td>{{ formatUpdatedBy(record.updatedBy) }}</td>
+          <td class="data-mono align-left">{{ record.callsign }}</td>
+          <td class="data-mono align-left">{{ record.postalCode }}</td>
+          <td class="align-right">{{ record.address }}</td>
+          <td class="align-right">{{ record.recipientName ?? '—' }}</td>
+          <td class="data-mono align-right">{{ record.updatedAt }}</td>
+          <td class="align-left">{{ formatUpdatedBy(record.updatedBy) }}</td>
         </tr>
       </tbody>
     </table>

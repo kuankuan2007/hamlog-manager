@@ -1,5 +1,6 @@
 import type {
   ArrayFieldConfig,
+  BooleanFieldConfig,
   ChoiceFieldConfig,
   NumberFieldConfig,
   StringFieldConfig,
@@ -7,6 +8,25 @@ import type {
 import { Field } from '../type';
 
 export { DateTagField, DateTimeTagField } from './time';
+
+export class BooleanField<ReadonlyValue extends boolean = false> extends Field<
+  boolean,
+  ReadonlyValue
+> {
+  constructor(config: BooleanFieldConfig & { readonly?: ReadonlyValue }) {
+    super(config.default ?? false, (config.readonly ?? false) as ReadonlyValue);
+  }
+
+  parse(inArgs: string): void {
+    if (inArgs === 'true') this.value = true;
+    else if (inArgs === 'false') this.value = false;
+    else this.value = this.defaultValue;
+  }
+
+  toURL(): string {
+    return String(this.value);
+  }
+}
 
 export class StringField<ReadonlyValue extends boolean = false> extends Field<
   string,

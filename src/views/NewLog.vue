@@ -29,6 +29,12 @@
           v-model="args.summary"
         />
       </p>
+      <p>
+        <label>
+          <input type="checkbox" v-model="args.addAnother" />
+          继续添加
+        </label>
+      </p>
       <p><button type="submit">提交</button></p>
     </form>
   </div>
@@ -44,6 +50,7 @@ import { type CreateCommunicationLogInput, newCommunicationLog } from '@/api/upd
 import { defaultValue } from '@/config';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { DateTimeTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
+import router from '@/router';
 
 const args = getURLArgs({
   callsign: { type: 'string' },
@@ -60,6 +67,7 @@ const args = getURLArgs({
   frequency: { type: 'number', default: defaultValue.newLog.frequency },
   mode: { type: 'choice', values: ['FM', 'AM', 'CW'], default: defaultValue.newLog.mode },
   summary: { type: 'string' },
+  addAnother: { type: 'boolean', default: false },
 });
 
 const submitForm = () => {
@@ -80,6 +88,11 @@ const submitForm = () => {
         callsign: record.callsign,
       });
       alert('提交成功');
+      if (!args.addAnother) {
+        router.push(`/callsign/${options.callsign}#log-id-${record.id}`);
+      } else {
+        router.push(`/new-log?callsign=${options.callsign}`);
+      }
     })
     .catch((err) => {
       alert(`提交失败: ${err}`);

@@ -28,6 +28,22 @@ test('array defaults apply only when the query parameter is absent', () => {
   assert.deepEqual(parseURLArgs(fields, config, '?recipients='), { recipients: [] });
 });
 
+test('boolean fields accept only true or false and use the default for other values', () => {
+  const config = { enabled: { type: 'boolean', default: true } };
+  const fields = { enabled: createField(config.enabled) };
+  assert.deepEqual(parseURLArgs(fields, config, ''), { enabled: true });
+  assert.deepEqual(parseURLArgs(fields, config, '?enabled=false'), { enabled: false });
+  assert.deepEqual(parseURLArgs(fields, config, '?enabled=true'), { enabled: true });
+  assert.deepEqual(parseURLArgs(fields, config, '?enabled=1'), { enabled: true });
+  assert.deepEqual(parseURLArgs(fields, config, '?enabled=FALSE'), { enabled: true });
+
+  const defaultFalseConfig = { enabled: { type: 'boolean' } };
+  const defaultFalseFields = { enabled: createField(defaultFalseConfig.enabled) };
+  assert.deepEqual(parseURLArgs(defaultFalseFields, defaultFalseConfig, '?enabled=invalid'), {
+    enabled: false,
+  });
+});
+
 test('serialization preserves unchanged array references and normalizes changed arrays', () => {
   const config = { recipients: { type: 'array' }, text: { type: 'string' } };
   const fields = { recipients: createField(config.recipients), text: createField(config.text) };
@@ -64,6 +80,9 @@ test('readonly field instances and dynamic configs expose readonly types', () =>
     const uncertain = getURLArgs({ value: { type: 'string', readonly: dynamic } });
     // @ts-expect-error a dynamic readonly flag must be treated conservatively
     uncertain.value = 'changed';
+    const booleanArgs = getURLArgs({ enabled: { type: 'boolean' } });
+    const enabled: boolean = booleanArgs.enabled;
+    booleanArgs.enabled = !enabled;
   `;
   const options = {
     strict: true,

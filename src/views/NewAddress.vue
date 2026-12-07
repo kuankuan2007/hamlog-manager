@@ -36,6 +36,12 @@
           v-model="args.recipientName"
         />
       </p>
+      <p>
+        <label>
+          <input type="checkbox" v-model="args.addAnother" />
+          继续添加
+        </label>
+      </p>
       <p><button type="submit">提交</button></p>
     </form>
   </div>
@@ -45,12 +51,14 @@ import { type CreateAddressRequest, newAddress } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getURLArgs, vUrlHashFocus } from '@/scripts/url';
+import router from '@/router';
 
 const args = getURLArgs({
   callsign: { type: 'string' },
   postalCode: { type: 'string' },
   address: { type: 'string' },
   recipientName: { type: 'string' },
+  addAnother: { type: 'boolean', default: false },
 });
 
 const submitForm = () => {
@@ -64,6 +72,13 @@ const submitForm = () => {
     .then((record) => {
       broadcastEventCenter.emit('update', { type: 'address', callsign: record.callsign });
       alert('提交成功');
+      if (args.addAnother) {
+        router.push(`/new-address?callsign=${encodeURIComponent(options.callsign)}`);
+      } else {
+        router.push(
+          `/callsign/${encodeURIComponent(record.callsign)}#address-id-${encodeURIComponent(record.updatedBy)}`
+        );
+      }
     })
     .catch((err) => {
       alert(`提交失败: ${err}`);

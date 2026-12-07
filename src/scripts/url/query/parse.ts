@@ -1,10 +1,12 @@
-import { ArrayField, ChoiceField, NumberField, StringField } from './fields';
+import { ArrayField, BooleanField, ChoiceField, NumberField, StringField } from './fields';
 import { Field, type FieldConfig, type URLArgs, type URLArgsConfig } from './type';
 
 export function createField(config: FieldConfig): Field<unknown> {
   if (config instanceof Field) return config;
 
   switch (config.type) {
+    case 'boolean':
+      return new BooleanField(config);
     case 'string':
       return new StringField(config);
     case 'array':

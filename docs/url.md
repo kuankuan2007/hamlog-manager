@@ -27,6 +27,7 @@ Web 的 URL 状态实现位于 `src/scripts/url/`，统一管理 query、路由�
 | 类型 | 配置 | 解析和序列化 |
 | --- | --- | --- |
 | `string` | `default`、`readonly` | 重复参数按顺序解析，最后一个值生效；空字符串可读，写空值时移除该 key |
+| `boolean` | `default`、`readonly` | 仅接受精确的 `true` 或 `false`；其他值使用默认值（未配置时为 `false`）；写入时序列化为对应小写字符串 |
 | `array` | `default`、`readonly` | 每个重复参数再按逗号拆分；去首尾空白、忽略空项并去重；写回为单个逗号分隔值 |
 | `number` | `default`、`integer`、`min`、`max`、`readonly` | 使用 `Number()` 转换，并检查有限值、整数选项和范围；无效值忽略，写入无效数字时移除该 key |
 | `choice` | `values`、`default`、`readonly` | 只接受 `values` 中的值；无效项忽略，配置的默认值必须也在 `values` 中 |

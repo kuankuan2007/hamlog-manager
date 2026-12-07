@@ -31,6 +31,11 @@ export interface StringFieldConfig extends BaseFieldConfig {
   default?: string;
 }
 
+export interface BooleanFieldConfig extends BaseFieldConfig {
+  type: 'boolean';
+  default?: boolean;
+}
+
 export interface ArrayFieldConfig extends BaseFieldConfig {
   type: 'array';
   default?: string[];
@@ -52,6 +57,7 @@ export interface ChoiceFieldConfig<T extends string = string> extends BaseFieldC
 
 export type FieldConfig =
   | StringFieldConfig
+  | BooleanFieldConfig
   | ArrayFieldConfig
   | NumberFieldConfig
   | ChoiceFieldConfig
@@ -64,15 +70,17 @@ export type FieldValue<T extends FieldConfig> =
     ? Value
     : T extends StringFieldConfig
       ? string
-      : T extends ArrayFieldConfig
-        ? string[]
-        : T extends NumberFieldConfig
-          ? number
-          : T extends ChoiceFieldConfig<infer Value>
-            ? T extends { default: string }
-              ? Value
-              : Value | ''
-            : never;
+      : T extends BooleanFieldConfig
+        ? boolean
+        : T extends ArrayFieldConfig
+          ? string[]
+          : T extends NumberFieldConfig
+            ? number
+            : T extends ChoiceFieldConfig<infer Value>
+              ? T extends { default: string }
+                ? Value
+                : Value | ''
+              : never;
 
 type IsReadonly<T extends FieldConfig> = T extends { readonly isReadonly: infer Value }
   ? true extends Value

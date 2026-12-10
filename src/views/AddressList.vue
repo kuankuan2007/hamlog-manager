@@ -3,8 +3,8 @@
     <form action="" @submit.prevent="formSubmit">
       <header class="page-header">
         <h1>地址列表</h1>
-        <a href="/new-address#callsign" target="_blank">新增地址</a>
-        <button type="submit">打印</button>
+        <a class="operation-button" href="/new-address#callsign" target="_blank">新增地址</a>
+        <button class="operation-button" type="submit">打印</button>
       </header>
 
       <p v-if="error" class="error">加载失败：{{ error }}</p>
@@ -116,22 +116,14 @@ function formSubmit(): void {
 }
 
 .page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
   margin-bottom: 1em;
 
-  a,
-  button {
-    padding: 0.2em 0.5em;
-    border: 1px solid;
-    border-radius: 4px;
-    background: transparent;
-    text-decoration: none;
-    font-size: 1em;
-    margin-right: 0.5em;
-    cursor: pointer;
-    @include theme.use {
-      color: theme.mix('color', 'active-color', 50%);
-      border-color: theme.mix('color', 'active-color', 50%);
-    }
+  h1 {
+    flex-basis: 100%;
   }
 }
 

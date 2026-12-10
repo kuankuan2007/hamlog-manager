@@ -31,7 +31,7 @@
       <p>收件人：{{ prepared.to }}</p>
       <p>标题：{{ prepared.title }}</p>
       <p>
-        <a :href="sendHref" target="_blank" rel="noopener noreferrer">进入发送页面</a>
+        <a class="operation-button" :href="sendHref" target="_blank" rel="noopener noreferrer">进入发送页面</a>
       </p>
       <textarea :value="prepared.content" rows="16" readonly />
     </div>
@@ -307,16 +307,4 @@ textarea {
   resize: vertical;
 }
 
-a {
-  padding: 0.2em 0.5em;
-  border: 1px solid;
-  border-radius: 4px;
-  background: transparent;
-  text-decoration: none;
-  font-size: 1em;
-  @include theme.use {
-    color: theme.mix('color', 'active-color', 50%);
-    border-color: theme.mix('color', 'active-color', 50%);
-  }
-}
 </style>

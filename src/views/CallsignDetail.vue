@@ -2,21 +2,21 @@
   <div class="box">
     <h1 class="data-mono">{{ callsign.toUpperCase() }}</h1>
     <div class="quick-link">
-      <a class="qrz-link" :href="`https://www.qrz.com/db/${callsign.toUpperCase()}`" target="_blank"
+      <a class="qrz-link operation-button" :href="`https://www.qrz.com/db/${callsign.toUpperCase()}`" target="_blank"
         >QRZ.com</a
       >
     </div>
     <div class="email">
       <span v-if="emailInfo?.email"
-        ><a :href="'mailto:' + emailInfo.email">{{ emailInfo.email }}</a>
-        <button class="email-copy-button" type="button" @click="copyEmail">复制邮箱</button></span
+        ><a class="operation-button" :href="'mailto:' + emailInfo.email">{{ emailInfo.email }}</a>
+        <button class="email-copy-button operation-button" type="button" @click="copyEmail">复制邮箱</button></span
       >
       <span v-else>无数据</span>
       <span class="email-tag">{{ emailSourceLabel }}</span>
       <span class="email-tag login-expired" v-if="emailInfo?.loginExpired">登录失效</span>
-      <button class="email-refresh-button" @click="refreshEmailInfo" type="button">刷新</button>
+      <button class="email-refresh-button operation-button" @click="refreshEmailInfo" type="button">刷新</button>
       <a
-        class="update-email-button"
+        class="update-email-button operation-button"
         :href="`/manual-email?callsign=${callsign}#email`"
         target="_blank"
         >手动更新邮箱</a
@@ -37,7 +37,7 @@
         />
         <p v-else>
           暂无地址信息，<a
-            class="new-address-button"
+            class="new-address-button operation-button"
             :href="`/new-address?callsign=${callsign}#postalCode`"
             target="_blank"
             >新增地址</a
@@ -186,6 +186,19 @@ function copyEmail() {
 .box {
   padding: 1em;
 }
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em;
+
+  > span:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+  }
+}
 .quick-link {
   display: flex;
   gap: 0.5em;
@@ -195,14 +208,7 @@ function copyEmail() {
     display: block;
   }
 }
-.email-tag,
-.email-refresh-button,
-.email-copy-button,
-.update-email-button {
-  margin-left: 0.5em;
-  padding: 0.2em 0.5em;
-  border-radius: 4px;
-  border: 1px solid;
+.email-tag {
   font-size: 0.8em;
   background-color: transparent;
   @include theme.use {
@@ -219,32 +225,6 @@ function copyEmail() {
 .email-refresh-button,
 .email-copy-button,
 .update-email-button {
-  cursor: pointer;
-}
-a.new-address-button {
-  padding: 0.2em 0.5em;
-  border-radius: 4px;
-  border: 1px solid;
-  background-color: transparent;
-  margin-left: 0.5em;
-  text-decoration: none;
-  font-size: 1em;
-  @include theme.use {
-    color: theme.mix('color', 'active-color', 50%);
-    border-color: theme.mix('color', 'active-color', 50%);
-  }
-}
-a {
-  padding: 0.2em 0.5em;
-  border: 1px solid;
-  border-radius: 4px;
-  background: transparent;
-  text-decoration: none;
-  font-size: 1em;
-  margin-right: 0.75em;
-  @include theme.use {
-    color: theme.mix('color', 'active-color', 50%);
-    border-color: theme.mix('color', 'active-color', 50%);
-  }
+  font-size: 0.8em;
 }
 </style>

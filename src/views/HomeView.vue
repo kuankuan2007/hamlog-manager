@@ -24,6 +24,9 @@
         <span class="data-mono">{{ showCallsign ? record.callsign : 'XXXXXX' }}</span>
       </template>
     </CommunicationLogTable>
+    <div ref="loadMoreTarget" class="load-more" role="status" aria-live="polite">
+      {{ isLoading ? '加载中' : hasMore ? '下拉加载更多' : '没有更多了' }}
+    </div>
   </div>
 </template>
 <script setup lang="ts">
@@ -39,6 +42,13 @@ const args = getURLArgs({
 const showCallsign = computed(() => args.showCallsign === 'true');
 const communicationLogList = ref<CommunicationLog[]>([]);
 const hideUHF = ref(false);
+const loadMoreTarget = ref<HTMLElement | null>(null);
+const isLoading = ref(false);
+const currentPage = ref(0);
+const totalCount = ref(0);
+const pageSize = 100;
+let requestGeneration = 0;
+const hasMore = computed(() => communicationLogList.value.length < totalCount.value);
 const displayedCommunicationLogs = computed(() => {
   if (!hideUHF.value) return communicationLogList.value;
   const records = communicationLogList.value.filter(
@@ -51,29 +61,71 @@ function toggleCallsignVisibility(): void {
   args.showCallsign = showCallsign.value ? 'false' : 'true';
 }
 
-async function loadCommunicationLogs(): Promise<void> {
+async function loadCommunicationLogs(reset = false): Promise<void> {
+  if (isLoading.value && !reset) return;
+  if (!reset && !hasMore.value) return;
+
+  const generation = reset ? ++requestGeneration : requestGeneration;
+  if (reset) {
+    currentPage.value = 0;
+    totalCount.value = 0;
+    communicationLogList.value = [];
+  }
+
+  const nextPage = reset ? 1 : currentPage.value + 1;
+  isLoading.value = true;
   try {
-    const logs = await selectCommunicationLogs();
-    communicationLogList.value = logs.items;
+    const logs = await selectCommunicationLogs(nextPage, pageSize);
+    if (generation !== requestGeneration) return;
+    communicationLogList.value = reset
+      ? logs.items
+      : [...communicationLogList.value, ...logs.items];
+    currentPage.value = logs.page;
+    totalCount.value = logs.total;
   } catch (error) {
-    console.error('Error fetching communication logs:', error);
+    if (generation === requestGeneration) {
+      console.error('Error fetching communication logs:', error);
+    }
+  } finally {
+    if (generation === requestGeneration) isLoading.value = false;
   }
 }
 
-loadCommunicationLogs();
-
-onUnmounted(
-  broadcastEventCenter.onUpdate((data) => {
-    if (data.type === 'log') {
-      void loadCommunicationLogs();
-    }
-  })
+const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (entry?.isIntersecting) void loadCommunicationLogs();
+  },
+  { rootMargin: '0px 0px 240px 0px' }
 );
+
+onMounted(() => {
+  if (loadMoreTarget.value) observer.observe(loadMoreTarget.value);
+  void loadCommunicationLogs(true);
+});
+
+const stopListening = broadcastEventCenter.onUpdate((data) => {
+  if (data.type === 'log') {
+    void loadCommunicationLogs(true);
+  }
+});
+
+onUnmounted(() => {
+  observer.disconnect();
+  stopListening();
+});
 </script>
 <style scoped lang="scss">
 .box {
   position: relative;
   padding: 1em;
+}
+
+.load-more {
+  padding: 1em;
+  text-align: center;
+  @include theme.use {
+    color: theme.mix('color', 'active-color', 50%);
+  }
 }
 
 .button-list {

@@ -7,6 +7,7 @@
       <button @click="hideUHF = !hideUHF">
         {{ hideUHF ? '显示U段' : '隐藏U段' }}
       </button>
+      <button class="export-button" @click="exportCsv">导出 CSV</button>
       <a href="/new-log#callsign" target="_blank">新建日志</a>
       <a href="/callsign-search" target="_blank">呼号搜索</a>
       <a href="/address-list#address-select" target="_blank">地址列表</a>
@@ -35,6 +36,7 @@ import CommunicationLogTable from '@/components/dataDisplay/CommunicationLogTabl
 import { selectCommunicationLogs } from '@/api/select';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getURLArgs } from '@/scripts/url';
+import { downloadCsv } from '@/scripts/csv';
 
 const args = getURLArgs({
   showCallsign: { type: 'choice', values: ['true', 'false'], default: 'true' },
@@ -47,18 +49,76 @@ const isLoading = ref(false);
 const currentPage = ref(0);
 const totalCount = ref(0);
 const pageSize = 100;
+const isExporting = ref(false);
 let requestGeneration = 0;
 const hasMore = computed(() => communicationLogList.value.length < totalCount.value);
-const displayedCommunicationLogs = computed(() => {
-  if (!hideUHF.value) return communicationLogList.value;
-  const records = communicationLogList.value.filter(
+
+function getDisplayedRecords(records: CommunicationLog[]): CommunicationLog[] {
+  if (!hideUHF.value) return records;
+  const filteredRecords = records.filter(
     (record) => record.frequency < 300 || record.frequency >= 3000
   );
-  return records.map((record, index) => ({ ...record, sequenceNumber: records.length - index }));
-});
+  return filteredRecords.map((record, index) => ({
+    ...record,
+    sequenceNumber: filteredRecords.length - index,
+  }));
+}
+
+const displayedCommunicationLogs = computed(() =>
+  getDisplayedRecords(communicationLogList.value)
+);
 
 function toggleCallsignVisibility(): void {
   args.showCallsign = showCallsign.value ? 'false' : 'true';
+}
+
+async function exportCsv(): Promise<void> {
+  if (isExporting.value) return;
+  isExporting.value = true;
+  try {
+    const firstPage = await selectCommunicationLogs(1, pageSize);
+    const records = [...firstPage.items];
+    const pageCount = Math.ceil(firstPage.total / pageSize);
+    for (let page = 2; page <= pageCount; page += 1) {
+      const result = await selectCommunicationLogs(page, pageSize);
+      records.push(...result.items);
+    }
+
+    const headers = [
+      ...(!hideUHF.value ? ['ID'] : []),
+      '序号',
+      '时间',
+      '呼号',
+      '频率',
+      '模式',
+      'RST RX',
+      'RST TX',
+      'QSL 收',
+      'QSL 发',
+      '地址',
+    ];
+    const rows = getDisplayedRecords(records).map((record) => [
+      ...(!hideUHF.value ? [record.id] : []),
+      record.sequenceNumber,
+      record.time,
+      showCallsign.value ? record.callsign : 'XXXXXX',
+      record.frequency.toFixed(3),
+      record.mode,
+      record.rxReport,
+      record.txReport,
+      record.qslReceived ? '是' : '-',
+      record.qslSent ? '是' : '-',
+      record.hasAddress ? '是' : '-',
+    ]);
+    downloadCsv(
+      `communication-logs-${new Date().toISOString().slice(0, 10)}.csv`,
+      [headers, ...rows]
+    );
+  } catch (error) {
+    console.error('Error exporting communication logs:', error);
+  } finally {
+    isExporting.value = false;
+  }
 }
 
 async function loadCommunicationLogs(reset = false): Promise<void> {
@@ -130,6 +190,10 @@ onUnmounted(() => {
 
 .button-list {
   padding: 0.5em;
+
+  .export-button {
+    min-width: 6.5em;
+  }
 
   a,
   button {

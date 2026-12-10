@@ -3,7 +3,7 @@
     <table>
       <thead>
         <tr>
-          <th rowspan="2">{{ getShowText('id') }}</th>
+          <th rowspan="2" v-if="showId">{{ getShowText('id') }}</th>
           <th rowspan="2">{{ getShowText('sequenceNumber') }}</th>
           <th rowspan="2">{{ getShowText('time') }}</th>
           <th rowspan="2" v-if="showCallsign">{{ getShowText('callsign') }}</th>
@@ -31,7 +31,7 @@
           :key="record.id"
           v-url-hash-active="rowIdPrefix ? `${rowIdPrefix}${record.id}` : undefined"
         >
-          <td class="data-mono align-right">{{ record.id }}</td>
+          <td v-if="showId" class="data-mono align-right">{{ record.id }}</td>
           <td class="data-mono align-right">{{ record.sequenceNumber }}</td>
           <td class="data-mono align-right">{{ record.time }}</td>
           <td v-if="showCallsign" class="align-left">
@@ -66,6 +66,7 @@ import { vUrlHashActive } from '@/scripts/url';
 const props = withDefaults(
   defineProps<{
     records: CommunicationLog[];
+    showId?: boolean;
     showCallsign?: boolean;
     showSummary?: boolean;
     showQslStatus?: boolean;
@@ -75,6 +76,7 @@ const props = withDefaults(
     showActions?: boolean;
   }>(),
   {
+    showId: true,
     showCallsign: true,
     showSummary: true,
     showQslStatus: false,
@@ -87,6 +89,7 @@ const props = withDefaults(
 
 const {
   records,
+  showId,
   showCallsign,
   showSummary,
   showQslStatus,

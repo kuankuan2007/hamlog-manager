@@ -4,6 +4,9 @@
       <button @click="toggleCallsignVisibility">
         {{ showCallsign ? '隐藏呼号' : '显示呼号' }}
       </button>
+      <button @click="hideUHF = !hideUHF">
+        {{ hideUHF ? '显示U段' : '隐藏U段' }}
+      </button>
       <a href="/new-log#callsign" target="_blank">新建日志</a>
       <a href="/callsign-search" target="_blank">呼号搜索</a>
       <a href="/address-list#address-select" target="_blank">地址列表</a>
@@ -11,8 +14,8 @@
       <a href="/communication-proof#recipient-organization" target="_blank">通联证明</a>
     </div>
     <CommunicationLogTable
-      :records="communicationLogList"
-      :show-callsign="showCallsign"
+      :records="displayedCommunicationLogs"
+      :show-id="!hideUHF"
       :show-qsl-status="true"
       :show-address="true"
       :show-summary="false"
@@ -35,6 +38,14 @@ const args = getURLArgs({
 });
 const showCallsign = computed(() => args.showCallsign === 'true');
 const communicationLogList = ref<CommunicationLog[]>([]);
+const hideUHF = ref(false);
+const displayedCommunicationLogs = computed(() => {
+  if (!hideUHF.value) return communicationLogList.value;
+  const records = communicationLogList.value.filter(
+    (record) => record.frequency < 300 || record.frequency >= 3000
+  );
+  return records.map((record, index) => ({ ...record, sequenceNumber: records.length - index }));
+});
 
 function toggleCallsignVisibility(): void {
   args.showCallsign = showCallsign.value ? 'false' : 'true';

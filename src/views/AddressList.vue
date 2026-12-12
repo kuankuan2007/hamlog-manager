@@ -3,8 +3,8 @@
     <form action="" @submit.prevent="formSubmit">
       <header class="page-header">
         <h1>地址列表</h1>
-        <a class="operation-button" href="/new-address#callsign" target="_blank">新增地址</a>
-        <button class="operation-button" type="submit">打印</button>
+        <KButton link="/new-address#callsign" target="_blank">新增地址</KButton>
+        <KButton type="submit">打印</KButton>
       </header>
 
       <p v-if="error" class="error">加载失败：{{ error }}</p>
@@ -68,6 +68,7 @@
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { selectAllAddresses } from '@/api/select';
 import type { Address } from '@schema/address';
 import { broadcastEventCenter } from '@/scripts/broadcast';

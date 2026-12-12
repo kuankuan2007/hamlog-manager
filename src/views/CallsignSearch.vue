@@ -9,15 +9,14 @@
         placeholder="输入呼号进行搜索"
         :enable-search="false"
       />
-      <a
-        :href="
+      <KButton
+        :link="
           args.query
             ? `/new-log?callsign=${encodeURIComponent(args.query)}#rx-report`
             : '/new-log#callsign'
         "
-        class="operation-button new-log-button"
         target="_blank"
-        >新增通联记录</a
+        >新增通联记录</KButton
       >
     </p>
     <div class="result-box">
@@ -28,17 +27,15 @@
             {{ item.callsign }}
           </h3>
           <p>
-            <a
-              :href="`/callsign/${item.callsign}`"
-              class="operation-button detail-button"
+            <KButton
+              :link="`/callsign/${item.callsign}`"
               target="_blank"
-              >详情</a
+              >详情</KButton
             >
-            <a
-              :href="`/new-log?callsign=${encodeURIComponent(item.callsign)}#rx-report`"
-              class="operation-button new-log-button"
+            <KButton
+              :link="`/new-log?callsign=${encodeURIComponent(item.callsign)}#rx-report`"
               target="_blank"
-              >新增通联记录</a
+              >新增通联记录</KButton
             >
           </p>
           <CommunicationLogBasicTable :records="item.logs" time-field="time">
@@ -54,6 +51,7 @@
 </template>
 <script setup lang="ts">
 import { searchCallsign } from '@/api/select';
+import KButton from '@/components/KButton.vue';
 import CommunicationLogBasicTable from '@/components/dataDisplay/CommunicationLogBasicTable.vue';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';

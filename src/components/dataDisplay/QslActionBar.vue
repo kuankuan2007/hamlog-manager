@@ -1,11 +1,13 @@
 <template>
   <div class="action-bar">
-    <a class="operation-button" :href="newSendHref" target="_blank">新增QSL发件</a>
-    <a class="operation-button" :href="newReceiveHref" target="_blank">新增QSL收件</a>
+    <KButton :link="newSendHref" target="_blank">新增QSL发件</KButton>
+    <KButton :link="newReceiveHref" target="_blank">新增QSL收件</KButton>
   </div>
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
+
 const props = defineProps<{
   callsign?: string;
 }>();

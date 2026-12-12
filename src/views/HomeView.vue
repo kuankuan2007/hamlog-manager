@@ -1,18 +1,18 @@
 <template>
   <div class="box">
     <div class="button-list">
-      <button class="operation-button" @click="toggleCallsignVisibility">
+      <KButton @click="toggleCallsignVisibility">
         {{ showCallsign ? '隐藏呼号' : '显示呼号' }}
-      </button>
-      <button class="operation-button" @click="hideUHF = !hideUHF">
+      </KButton>
+      <KButton @click="hideUHF = !hideUHF">
         {{ hideUHF ? '显示U段' : '隐藏U段' }}
-      </button>
-      <button class="export-button operation-button" @click="exportCsv">导出 CSV</button>
-      <a class="operation-button" href="/new-log#callsign" target="_blank">新建日志</a>
-      <a class="operation-button" href="/callsign-search" target="_blank">呼号搜索</a>
-      <a class="operation-button" href="/address-list#address-select" target="_blank">地址列表</a>
-      <a class="operation-button" href="/qsl-manager" target="_blank">QSL 管理</a>
-      <a class="operation-button" href="/communication-proof#recipient-organization" target="_blank">通联证明</a>
+      </KButton>
+      <KButton class="export-button" @click="exportCsv">导出 CSV</KButton>
+      <KButton link="/new-log#callsign" target="_blank">新建日志</KButton>
+      <KButton link="/callsign-search" target="_blank">呼号搜索</KButton>
+      <KButton link="/address-list#address-select" target="_blank">地址列表</KButton>
+      <KButton link="/qsl-manager" target="_blank">QSL 管理</KButton>
+      <KButton link="/communication-proof#recipient-organization" target="_blank">通联证明</KButton>
     </div>
     <CommunicationLogTable
       :records="displayedCommunicationLogs"
@@ -32,6 +32,7 @@
 </template>
 <script setup lang="ts">
 import type { CommunicationLog } from '@schema/communicationLog';
+import KButton from '@/components/KButton.vue';
 import CommunicationLogTable from '@/components/dataDisplay/CommunicationLogTable.vue';
 import { selectCommunicationLogs } from '@/api/select';
 import { broadcastEventCenter } from '@/scripts/broadcast';

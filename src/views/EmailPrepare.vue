@@ -31,7 +31,7 @@
       <p>收件人：{{ prepared.to }}</p>
       <p>标题：{{ prepared.title }}</p>
       <p>
-        <a class="operation-button" :href="sendHref" target="_blank" rel="noopener noreferrer">进入发送页面</a>
+        <KButton :link="sendHref" target="_blank" rel="noopener noreferrer">进入发送页面</KButton>
       </p>
       <textarea :value="prepared.content" rows="16" readonly />
     </div>
@@ -50,6 +50,7 @@ import {
   selectQSLSendById,
 } from '@/api/select';
 import AddressTable from '@/components/dataDisplay/AddressTable.vue';
+import KButton from '@/components/KButton.vue';
 import CommunicationLogTable from '@/components/dataDisplay/CommunicationLogTable.vue';
 import QslReceiveTable from '@/components/dataDisplay/QslReceiveTable.vue';
 import QslSendTable from '@/components/dataDisplay/QslSendTable.vue';

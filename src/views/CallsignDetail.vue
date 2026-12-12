@@ -2,24 +2,24 @@
   <div class="box">
     <h1 class="data-mono">{{ callsign.toUpperCase() }}</h1>
     <div class="quick-link">
-      <a class="qrz-link operation-button" :href="`https://www.qrz.com/db/${callsign.toUpperCase()}`" target="_blank"
-        >QRZ.com</a
+      <KButton :link="`https://www.qrz.com/db/${callsign.toUpperCase()}`" target="_blank"
+        >QRZ.com</KButton
       >
     </div>
     <div class="email">
       <span v-if="emailInfo?.email"
-        ><a class="operation-button" :href="'mailto:' + emailInfo.email">{{ emailInfo.email }}</a>
-        <button class="email-copy-button operation-button" type="button" @click="copyEmail">复制邮箱</button></span
+        ><KButton :link="'mailto:' + emailInfo.email">{{ emailInfo.email }}</KButton>
+        <KButton class="email-copy-button" type="button" @click="copyEmail">复制邮箱</KButton></span
       >
       <span v-else>无数据</span>
       <span class="email-tag">{{ emailSourceLabel }}</span>
       <span class="email-tag login-expired" v-if="emailInfo?.loginExpired">登录失效</span>
-      <button class="email-refresh-button operation-button" @click="refreshEmailInfo" type="button">刷新</button>
-      <a
-        class="update-email-button operation-button"
-        :href="`/manual-email?callsign=${callsign}#email`"
+      <KButton class="email-refresh-button" @click="refreshEmailInfo" type="button">刷新</KButton>
+      <KButton
+        class="update-email-button"
+        :link="`/manual-email?callsign=${callsign}#email`"
         target="_blank"
-        >手动更新邮箱</a
+        >手动更新邮箱</KButton
       >
       <span class="email-tag" v-if="emailLoading">加载中</span>
     </div>
@@ -36,11 +36,10 @@
           :records="detail.addresses"
         />
         <p v-else>
-          暂无地址信息，<a
-            class="new-address-button operation-button"
-            :href="`/new-address?callsign=${callsign}#postalCode`"
+          暂无地址信息，<KButton
+            :link="`/new-address?callsign=${callsign}#postalCode`"
             target="_blank"
-            >新增地址</a
+            >新增地址</KButton
           >
         </p>
       </div>
@@ -82,6 +81,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { callsign2email } from '@/api/auto';
 import AddressTable from '@/components/dataDisplay/AddressTable.vue';
 import CallsignBasicTable from '@/components/dataDisplay/CallsignBasicTable.vue';

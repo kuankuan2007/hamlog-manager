@@ -68,8 +68,8 @@
         输入值包含 @ 时按邮箱处理，否则按呼号处理并自动读取缓存邮箱。未命中的呼号会以红色加粗显示。
       </p>
       <p class="email-actions">
-        <button type="button" class="operation-button" @click="handlePreview">预览</button>
-        <button type="submit" class="operation-button">发送</button>
+        <KButton type="button" @click="handlePreview">预览</KButton>
+        <KButton type="submit">发送</KButton>
       </p>
     </form>
 
@@ -82,6 +82,7 @@
 
 <script setup lang="ts">
 import { previewEmail, sendEmailRequest } from '@/api/email';
+import KButton from '@/components/KButton.vue';
 import InputEmailList from '@/components/input/InputEmailList.vue';
 import type { SendEmailInput } from '@schema/email';
 import { defaultValue } from '@/config';

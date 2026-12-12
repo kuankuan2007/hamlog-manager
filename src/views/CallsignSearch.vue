@@ -15,7 +15,7 @@
             ? `/new-log?callsign=${encodeURIComponent(args.query)}#rx-report`
             : '/new-log#callsign'
         "
-        class="new-log-button"
+        class="operation-button new-log-button"
         target="_blank"
         >新增通联记录</a
       >
@@ -28,10 +28,15 @@
             {{ item.callsign }}
           </h3>
           <p>
-            <a :href="`/callsign/${item.callsign}`" class="detail-button" target="_blank">详情</a>
+            <a
+              :href="`/callsign/${item.callsign}`"
+              class="operation-button detail-button"
+              target="_blank"
+              >详情</a
+            >
             <a
               :href="`/new-log?callsign=${encodeURIComponent(item.callsign)}#rx-report`"
-              class="new-log-button"
+              class="operation-button new-log-button"
               target="_blank"
               >新增通联记录</a
             >
@@ -110,22 +115,17 @@ onUnmounted(
 <style scoped lang="scss">
 .search-box {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 0.5em;
 }
 .box {
   padding: 1em;
-  a {
-    text-decoration: none;
-    border: 1px solid;
-    padding: 0.1em 0.5em;
-    margin-left: 0.5em;
-    border-radius: 0.3em;
-    @include theme.use {
-      background-color: theme.get('background');
-      color: theme.get('active-color');
-      border-color: theme.get('active-color');
-    }
-  }
+}
+.result-list li p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
 }
 .result-list {
   list-style: none;

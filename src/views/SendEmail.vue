@@ -67,9 +67,9 @@
       <p class="hint">
         输入值包含 @ 时按邮箱处理，否则按呼号处理并自动读取缓存邮箱。未命中的呼号会以红色加粗显示。
       </p>
-      <p>
-        <button type="button" class="secondary" @click="handlePreview">预览</button>
-        <button type="submit">发送</button>
+      <p class="email-actions">
+        <button type="button" class="operation-button" @click="handlePreview">预览</button>
+        <button type="submit" class="operation-button">发送</button>
       </p>
     </form>
 
@@ -328,7 +328,9 @@ textarea {
   background: #fff;
 }
 
-button {
-  margin-right: 0.5em;
+.email-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
 }
 </style>

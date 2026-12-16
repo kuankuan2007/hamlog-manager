@@ -42,11 +42,12 @@
           继续添加
         </label>
       </p>
-      <p><button type="submit">提交</button></p>
+      <p><KButton type="submit">提交</KButton></p>
     </form>
   </div>
 </template>
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { type CreateAddressRequest, newAddress } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';

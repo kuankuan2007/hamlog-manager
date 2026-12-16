@@ -4,6 +4,7 @@
     :href="link"
     class="k-button"
     v-bind="$attrs"
+    :class="{disabled}"
     @click="emit('click', $event)"
   >
     <slot />
@@ -13,6 +14,7 @@
     :type="type"
     class="k-button"
     v-bind="$attrs"
+    :class="{disabled:disabled}"
     @click="emit('click', $event)"
   >
     <slot />
@@ -26,8 +28,9 @@ withDefaults(
   defineProps<{
     link?: string;
     type?: 'button' | 'submit' | 'reset';
+    disabled?: boolean;
   }>(),
-  { type: 'button' }
+  { type: 'button', disabled: false }
 );
 
 const emit = defineEmits<{
@@ -46,6 +49,22 @@ const emit = defineEmits<{
   font-size: 1em;
   text-decoration: none;
   outline: none;
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    &:hover,
+    &:active,
+    &:focus,
+    & {
+      transform: none;
+      @include theme.use {
+        background: theme.mix('color', 'background', 50%);
+        border-color: theme.mix('color', 'background', 50%);
+        color: theme.get('background');
+      }
+    }
+  }
 
   transition:
     all 0.2s ease-in-out,

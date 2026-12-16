@@ -21,13 +21,16 @@
         </label>
       </p>
       <p>
-        <button type="submit" :disabled="submitting">{{ submitting ? '提交中' : '提交' }}</button>
+        <KButton type="submit" :disabled="submitting">
+          {{ submitting ? '提交中' : '提交' }}
+        </KButton>
       </p>
     </form>
   </div>
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { type CreateQSLReceiveInput, newQSLReceive } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';

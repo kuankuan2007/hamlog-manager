@@ -40,9 +40,9 @@
         />
       </p>
       <p>
-        <button type="submit" :disabled="submitting || loading">
+        <KButton type="submit" :disabled="submitting || loading">
           {{ submitting ? '提交中' : mode === 'edit' ? '保存修改' : '创建地址' }}
-        </button>
+        </KButton>
       </p>
     </form>
 
@@ -51,6 +51,7 @@
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { selectAddressByCallsign } from '@/api/select';
 import { type CreateAddressRequest, newAddress } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';

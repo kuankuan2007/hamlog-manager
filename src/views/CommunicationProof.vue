@@ -27,9 +27,9 @@
         </div>
 
         <div>
-          <button type="button" :disabled="printData.length === 0" @click="printProof">
+          <KButton type="button" :disabled="printData.length === 0" @click="printProof">
             打印证明
-          </button>
+          </KButton>
         </div>
       </div>
 
@@ -120,7 +120,7 @@
               <span class="data-mono">
                 {{ record.callsign }} · {{ record.time }} · {{ record.frequency.toFixed(3) }} MHz
               </span>
-              <button type="button" @click="removeRecord(record.id)">移除</button>
+              <KButton type="button" @click="removeRecord(record.id)">移除</KButton>
             </li>
           </ul>
         </section>
@@ -209,6 +209,8 @@
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
+
 import type { CommunicationLog, CommunicationLogSearchResult } from '@schema/communicationLog';
 import {
   searchCallsign,
@@ -420,14 +422,14 @@ $document-line: 28.8pt;
     width: min(90%, 26rem);
   }
 
-  button {
+  .k-button {
     padding: 0.25rem 0.5em;
     font-size: 0.8em;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  button:disabled {
+  .k-button:disabled {
     cursor: not-allowed;
     opacity: 0.55;
   }

@@ -18,13 +18,14 @@
       </p>
       <p>来源：<strong>manual</strong></p>
       <p>
-        <button type="submit">提交</button>
+        <KButton type="submit">提交</KButton>
       </p>
     </form>
   </div>
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { manualUpdateEmail } from '@/api/update';
 import KInputCallsign from '@/components/input/KInputCallsign.vue';
 import { broadcastEventCenter } from '@/scripts/broadcast';

@@ -27,15 +27,16 @@
         />
       </p>
       <p>
-        <button type="submit" :disabled="submitting">
+        <KButton type="submit" :disabled="submitting">
           {{ submitting ? '提交中' : '确认' }}
-        </button>
+        </KButton>
       </p>
     </form>
   </div>
 </template>
 
 <script setup lang="ts">
+import KButton from '@/components/KButton.vue';
 import { selectQSLSendById } from '@/api/select';
 import { confirmQSLSend, type ConfirmQSLSendInput } from '@/api/update';
 import type { QSLSend } from '@schema/qsl';

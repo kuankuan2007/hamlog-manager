@@ -123,6 +123,7 @@ GET /api/select/communication-log?page=1&pageSize=100&qslSent=false&deduplicateC
     "callsign": "JA1ABC",
     "logs": [
       {
+        "id": 123,
         "callsign": "JA1ABC",
         "time": "2026-08-17 12:34",
         "frequency": 14.074
@@ -131,6 +132,8 @@ GET /api/select/communication-log?page=1&pageSize=100&qslSent=false&deduplicateC
   }
 ]
 ```
+
+每条摘要包含原始通联日志的 `id`，前端可用 `#log-id-{id}` 定位详情页中的对应记录。
 
 ## 呼号详情
 

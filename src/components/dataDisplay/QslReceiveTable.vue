@@ -16,7 +16,15 @@
           v-url-hash-active="`qsl-receive-id-${record.id}`"
         >
           <td class="data-mono align-right">{{ record.id }}</td>
-          <td class="data-mono align-left">{{ record.callsign }}</td>
+          <td class="data-mono align-left">
+            <RouterLink
+              v-if="linkCallsign"
+              :to="`/callsign/${encodeURIComponent(record.callsign)}#qsl-receive-id-${record.id}`"
+            >
+              {{ record.callsign }}
+            </RouterLink>
+            <span v-else>{{ record.callsign }}</span>
+          </td>
           <td class="data-mono align-right">{{ record.receivedAt }}</td>
           <td v-if="showActions" class="align-left">
             <DataActionBar :actions="getActions(record)" />
@@ -37,23 +45,21 @@ import { vUrlHashActive } from '@/scripts/url';
 const props = withDefaults(
   defineProps<{
     records: QSLReceive[];
+    linkCallsign?: boolean;
     actionLabel?: string;
     showActions?: boolean;
   }>(),
   {
+    linkCallsign: false,
     actionLabel: '操作',
     showActions: true,
   }
 );
 
-const { records, actionLabel, showActions } = toRefs(props);
+const { records, linkCallsign, actionLabel, showActions } = toRefs(props);
 
 function getActions(record: QSLReceive): DataAction[] {
   return [
-    {
-      label: '详情',
-      href: `/callsign/${encodeURIComponent(record.callsign)}#qsl-receive-id-${record.id}`,
-    },
     {
       label: '发送邮件',
       href: buildEmailPrepareHref({ qslReceiveId: record.id }),

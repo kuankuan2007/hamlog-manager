@@ -28,21 +28,16 @@
           </h3>
           <p>
             <KButton
-              :link="`/callsign/${item.callsign}`"
-              target="_blank"
-              >详情</KButton
-            >
-            <KButton
               :link="`/new-log?callsign=${encodeURIComponent(item.callsign)}#rx-report`"
               target="_blank"
               >新增通联记录</KButton
             >
           </p>
-          <CommunicationLogBasicTable :records="item.logs" time-field="time">
-            <template #callsign="{ record }">
-              <span class="callsign-data data-mono">{{ record.callsign }}</span>
-            </template>
-          </CommunicationLogBasicTable>
+          <CommunicationLogBasicTable
+            :records="item.logs"
+            time-field="time"
+            :link-callsign="true"
+          />
         </li>
       </ul>
       <p v-else>暂无搜索结果</p>

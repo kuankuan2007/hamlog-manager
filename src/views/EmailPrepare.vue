@@ -6,11 +6,19 @@
     <div v-else-if="prepared">
       <section class="source-section" v-if="prepared.source.kind === 'qslSend'">
         <h2 v-url-hash-active="'source-data'">原始数据</h2>
-        <QslSendTable :records="[prepared.source.record]" :show-actions="false" />
+        <QslSendTable
+          :records="[prepared.source.record]"
+          :show-actions="false"
+          :link-callsign="false"
+        />
       </section>
       <section class="source-section" v-else-if="prepared.source.kind === 'qslReceive'">
         <h2 v-url-hash-active="'source-data'">原始数据</h2>
-        <QslReceiveTable :records="[prepared.source.record]" :show-actions="false" />
+        <QslReceiveTable
+          :records="[prepared.source.record]"
+          :show-actions="false"
+          :link-callsign="false"
+        />
         <p class="source-note">
           最近一次 QSL 发件日期：{{ prepared.source.latestQslSentAt ?? '无' }}
         </p>
@@ -21,6 +29,7 @@
           :records="[prepared.source.record]"
           :show-actions="false"
           :show-summary="true"
+          :link-callsign="false"
         />
         <div v-if="prepared.source.address" class="address-source">
           <h3 v-url-hash-active="'source-data-address'">使用的地址</h3>

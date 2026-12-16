@@ -23,6 +23,8 @@
 
 `hasAddress` 由公共库中是否存在同呼号地址计算；`qslReceived` 与 `qslSent` 由个人库中对应外键是否为 `NULL` 计算，不代表返回关联记录详情。
 
+呼号模糊搜索使用 `CommunicationLogSearchBasic` 摘要模型，包含 `id`、`callsign`、`time` 和 `frequency`；其中 `id` 用于生成详情页 `#log-id-{id}` 锚点。
+
 ### `Address`
 
 | 字段 | 类型 | 说明 |

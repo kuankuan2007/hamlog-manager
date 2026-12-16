@@ -51,6 +51,7 @@
           <QslSendTable
             v-if="detail.qslSends && detail.qslSends.length"
             :records="detail.qslSends"
+            :link-callsign="false"
           />
           <p v-else>暂无QSL发送信息</p>
         </div>
@@ -59,6 +60,7 @@
           <QslReceiveTable
             v-if="detail.qslReceives && detail.qslReceives.length"
             :records="detail.qslReceives"
+            :link-callsign="false"
           />
           <p v-else>暂无QSL接收信息</p>
         </div>
@@ -68,6 +70,7 @@
             v-if="detail.communicationLogs && detail.communicationLogs.length"
             :records="detail.communicationLogs"
             row-id-prefix="log-id-"
+            :link-callsign="false"
           />
           <p v-else>暂无通联信息</p>
         </div>

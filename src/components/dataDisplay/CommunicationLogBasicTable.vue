@@ -15,7 +15,13 @@
         >
           <td v-if="showCallsign" class="align-left">
             <slot name="callsign" :record="record">
-              <span class="data-mono">{{ record.callsign }}</span>
+              <RouterLink
+                v-if="linkCallsign && 'id' in record"
+                :to="`/callsign/${encodeURIComponent(record.callsign)}#log-id-${record.id}`"
+              >
+                <span class="callsign-data data-mono">{{ record.callsign }}</span>
+              </RouterLink>
+              <span v-else class="callsign-data data-mono">{{ record.callsign }}</span>
             </slot>
           </td>
           <td class="data-mono align-right">{{ getTimeValue(record) }}</td>
@@ -36,17 +42,19 @@ const props = withDefaults(
   defineProps<{
     records: CommunicationLogBasicRow[];
     showCallsign?: boolean;
+    linkCallsign?: boolean;
     timeField?: 'date' | 'time';
     timeLabel?: string;
   }>(),
   {
     showCallsign: true,
+    linkCallsign: false,
     timeField: 'date',
     timeLabel: '',
   }
 );
 
-const { records, showCallsign, timeField, timeLabel } = toRefs(props);
+const { records, showCallsign, linkCallsign, timeField, timeLabel } = toRefs(props);
 
 function getTimeValue(record: CommunicationLogBasicRow): string {
   return timeField.value === 'time'

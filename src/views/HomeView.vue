@@ -22,7 +22,13 @@
       :show-summary="false"
     >
       <template #callsign="{ record }">
-        <span class="data-mono">{{ showCallsign ? record.callsign : 'XXXXXX' }}</span>
+        <RouterLink
+          v-if="showCallsign"
+          :to="`/callsign/${encodeURIComponent(record.callsign)}#log-id-${record.id}`"
+        >
+          <span class="data-mono">{{ record.callsign }}</span>
+        </RouterLink>
+        <span v-else class="data-mono">XXXXXX</span>
       </template>
     </CommunicationLogTable>
     <div ref="loadMoreTarget" class="load-more" role="status" aria-live="polite">

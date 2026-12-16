@@ -36,7 +36,13 @@
           <td class="data-mono align-right">{{ record.time }}</td>
           <td v-if="showCallsign" class="align-left">
             <slot name="callsign" :record="record">
-              <span class="data-mono">{{ record.callsign }}</span>
+              <RouterLink
+                v-if="linkCallsign"
+                :to="`/callsign/${encodeURIComponent(record.callsign)}#${rowIdPrefix || 'log-id-'}${record.id}`"
+              >
+                <span class="data-mono">{{ record.callsign }}</span>
+              </RouterLink>
+              <span v-else class="data-mono">{{ record.callsign }}</span>
             </slot>
           </td>
           <td class="data-mono align-right">{{ record.frequency.toFixed(3) }}</td>
@@ -68,6 +74,7 @@ const props = withDefaults(
     records: CommunicationLog[];
     showId?: boolean;
     showCallsign?: boolean;
+    linkCallsign?: boolean;
     showSummary?: boolean;
     showQslStatus?: boolean;
     showAddress?: boolean;
@@ -78,6 +85,7 @@ const props = withDefaults(
   {
     showId: true,
     showCallsign: true,
+    linkCallsign: false,
     showSummary: true,
     showQslStatus: false,
     showAddress: false,
@@ -91,6 +99,7 @@ const {
   records,
   showId,
   showCallsign,
+  linkCallsign,
   showSummary,
   showQslStatus,
   showAddress,
@@ -101,10 +110,6 @@ const {
 
 function getActions(record: CommunicationLog): DataAction[] {
   return [
-    {
-      label: '详情',
-      href: `/callsign/${encodeURIComponent(record.callsign)}#${rowIdPrefix.value || 'log-id-'}${record.id}`,
-    },
     {
       label: '新建',
       href: `/new-log?callsign=${encodeURIComponent(record.callsign)}#rx-report`,

@@ -101,6 +101,7 @@ export interface CommunicationLogBasic {
 }
 
 export interface CommunicationLogSearchBasic {
+  id: number;
   callsign: string;
   time: string;
   frequency: number;

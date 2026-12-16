@@ -202,7 +202,7 @@ export async function searchCommunicationLogBasics(
   if (normalizedQuery.length === 0) return [];
 
   const rows = await all<CommunicationLogSearchBasic>(
-    `SELECT callsign, time, frequency
+    `SELECT id, callsign, time, frequency
 		 FROM communication_logs
 		 WHERE instr(callsign, ?) > 0
 		 ORDER BY

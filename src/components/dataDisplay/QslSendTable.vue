@@ -19,7 +19,15 @@
           v-url-hash-active="`qsl-send-id-${record.id}`"
         >
           <td class="data-mono align-right">{{ record.id }}</td>
-          <td class="data-mono align-left">{{ record.callsign }}</td>
+          <td class="data-mono align-left">
+            <RouterLink
+              v-if="linkCallsign"
+              :to="`/callsign/${encodeURIComponent(record.callsign)}#qsl-send-id-${record.id}`"
+            >
+              {{ record.callsign }}
+            </RouterLink>
+            <span v-else>{{ record.callsign }}</span>
+          </td>
           <td class="data-mono align-right">{{ record.sentAt }}</td>
           <td class="data-mono align-right">{{ record.confirmedAt ?? '—' }}</td>
           <td class="align-center">{{ formatStatusValue(record.status) }}</td>
@@ -43,16 +51,18 @@ import { vUrlHashActive } from '@/scripts/url';
 const props = withDefaults(
   defineProps<{
     records: QSLSend[];
+    linkCallsign?: boolean;
     actionLabel?: string;
     showActions?: boolean;
   }>(),
   {
+    linkCallsign: false,
     actionLabel: '操作',
     showActions: true,
   }
 );
 
-const { records, actionLabel, showActions } = toRefs(props);
+const { records, linkCallsign, actionLabel, showActions } = toRefs(props);
 
 function formatStatusValue(status: QSLSendStatus | null): string {
   if (status === 'received') return '已收到';
@@ -63,10 +73,6 @@ function formatStatusValue(status: QSLSendStatus | null): string {
 
 function getActions(record: QSLSend): DataAction[] {
   return [
-    {
-      label: '详情',
-      href: `/callsign/${encodeURIComponent(record.callsign)}#qsl-send-id-${record.id}`,
-    },
     {
       label: record.confirmedAt === null ? '确认' : '更新',
       href: `/confirm-qsl-send?id=${record.id}#status`,

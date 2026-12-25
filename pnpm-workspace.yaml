@@ -2,3 +2,5 @@ allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sqlite3: true
+minimumReleaseAgeExclude:
+  - nodemailer@11.2.0

@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  typescript: npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
+
 importers:
 
   .:
@@ -190,7 +193,7 @@ importers:
         version: 0.5.1
       '@kuankuan/assist-2026':
         specifier: ^0.1.20
-        version: 0.1.20(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
+        version: 0.1.20(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
       '@kuankuan/k-server':
         specifier: ^1.2.1
         version: 1.2.1
@@ -217,10 +220,10 @@ importers:
         version: 6.0.1
       vue:
         specifier: ^3.5.46
-        version: 3.5.46(typescript@6.0.3)
+        version: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
       vue-router:
         specifier: ^5.5.3
-        version: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript@6.0.3))
+        version: 5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
     devDependencies:
       '@tsconfig/node24':
         specifier: ^24.0.6
@@ -233,10 +236,10 @@ importers:
         version: 26.6.11
       '@vitejs/plugin-vue':
         specifier: ^6.0.11
-        version: 6.0.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript@6.0.3))
+        version: 6.0.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
       '@vue/tsconfig':
         specifier: ^0.9.1
-        version: 0.9.1(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
+        version: 0.9.1(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
       autoprefixer:
         specifier: ^10.7.1
         version: 10.7.1(postcss@8.5.35)
@@ -271,8 +274,8 @@ importers:
         specifier: ^2.3.0
         version: 2.3.0
       typescript:
-        specifier: ~6.0.3
-        version: 6.0.3
+        specifier: npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
+        version: typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
       unplugin-auto-import:
         specifier: ^21.1.0
         version: 21.1.0(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
@@ -284,10 +287,10 @@ importers:
         version: 12.1.0(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
       vite-plugin-vue-devtools:
         specifier: ^8.2.1
-        version: 8.2.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript@6.0.3))
+        version: 8.2.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
       vue-tsc:
         specifier: ^3.3.14
-        version: 3.3.14(typescript@6.0.3)
+        version: 3.3.14(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
       xlsx:
         specifier: ^0.18.5
         version: 0.18.5
@@ -1503,6 +1506,41 @@ packages:
 
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+
+  '@typescript-native-bridge/darwin-arm64@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-T/dlJRnEklyF/6Em9r9RmS0rrlU3GWvPwb1zCoJwLy3mZysNdCqPwPXlQokGzNP1vvcLRlTDCBtAgEmEWR5qmw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@typescript-native-bridge/darwin-x64@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-LPOdqqj4X3V479Pefz+HBmpV26lcIjJP7N4O+WRaFVcTmlyQtJGtTJ6H3UpHKQRt7UhBzmSu0OLWs3r+unvpIg==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@typescript-native-bridge/linux-arm64@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-xH1sKqRxXJTliOuogRskh0YtC6oHmuXmkqVaxQ9RqBcYt4yjH3GdYu5XfeOmGnCvM4uHtWhBPqzU5nuB2lu9Dw==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@typescript-native-bridge/linux-arm@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-GwLAuz7XX2I1kgApdi0hxKnIS4jO6oHxhunzymo249bxDQGf6ADJcdlVmXSgjH2SipmPvQamDZb/gacbxSmltg==}
+    cpu: [arm]
+    os: [linux]
+
+  '@typescript-native-bridge/linux-x64@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-KhaseL6wTU5mT1PjCVYR5q9OcfOBr6MYVMK1eCbuqhfvQUNCeoOyFNUdp8zTr7KeerTdddH2R6OcZTJlPpb7Hg==}
+    cpu: [x64]
+    os: [linux]
+
+  '@typescript-native-bridge/win32-arm64@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-D8GLuPrwHViJUCjpLZ42221CNDSabSwpmzp17sFc15vOrQjSMIzYSyYsax0oTS9zWZzLWB8lHRykY/Ojo5PV8g==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@typescript-native-bridge/win32-x64@6.0.3-tsgo.7.1.2.bridge.2':
+    resolution: {integrity: sha512-2nc/jDfJcdAECxl57FR4nV27K8/rDqRYfdlcK1fitZQbgsXq5OjMXcKfN35Y0MjTq4NmUgCRSm1hMrq0eECnJw==}
+    cpu: [x64]
+    os: [win32]
 
   '@vitejs/devtools-kit@0.7.6':
     resolution: {integrity: sha512-VtnTo296ypQyksFcPgrUyDDxh/SuAa/18uWEitbODcJIu5eilMFQyaSzsLKgp0HQPsxo/Kfzbfl5gowNGfjwqQ==}
@@ -2841,9 +2879,9 @@ packages:
     resolution: {integrity: sha512-nAYYwfY3qnzX30IkA6AQZjVbtK6duGontcQm1WSG1MD94YLqK0515GNApXkoxKOWMusVssAHWLh9SeaoefYFGw==}
     engines: {node: '>= 0.4'}
 
-  typescript@6.0.3:
-    resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
-    engines: {node: '>=14.17'}
+  typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2:
+    resolution: {integrity: sha512-d45SgZ80946vo3kisTNBTB6vylMGKTgT4COz+6aAf7spyRYFYpktNEm8nzOJJp8uDhCto7gkWebJnoGVTIX9ww==}
+    engines: {node: '>=20.19'}
     hasBin: true
 
   ufo@1.6.4:
@@ -3883,13 +3921,13 @@ snapshots:
     dependencies:
       zod: 4.6.7
 
-  '@kuankuan/assist-2026@0.1.20(typescript@6.0.3)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))':
+  '@kuankuan/assist-2026@0.1.20(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))':
     dependencies:
       compressing: 2.1.5
       esbuild: 0.28.2
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)
-      vue: 3.5.46(typescript@6.0.3)
-      vue-i18n: 11.4.24(vue@3.5.46(typescript@6.0.3))
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
+      vue-i18n: 11.4.24(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
     transitivePeerDependencies:
       - typescript
 
@@ -4138,6 +4176,27 @@ snapshots:
     dependencies:
       undici-types: 8.9.0
 
+  '@typescript-native-bridge/darwin-arm64@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
+  '@typescript-native-bridge/darwin-x64@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
+  '@typescript-native-bridge/linux-arm64@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
+  '@typescript-native-bridge/linux-arm@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
+  '@typescript-native-bridge/linux-x64@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
+  '@typescript-native-bridge/win32-arm64@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
+  '@typescript-native-bridge/win32-x64@6.0.3-tsgo.7.1.2.bridge.2':
+    optional: true
+
   '@vitejs/devtools-kit@0.7.6(crossws@0.4.17(srvx@1.0.8))(srvx@1.0.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))':
     dependencies:
       '@devframes/hub': 1.4.0(crossws@0.4.17(srvx@1.0.8))(devframe@1.4.0(srvx@1.0.8))
@@ -4154,37 +4213,37 @@ snapshots:
       - ocache
       - srvx
 
-  '@vitejs/plugin-vue@6.0.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript@6.0.3))':
+  '@vitejs/plugin-vue@6.0.11(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
 
   '@volar/language-core@2.4.30':
     dependencies:
       '@volar/source-map': 2.4.30
 
-  '@volar/language-service@2.4.30(typescript@6.0.3)':
+  '@volar/language-service@2.4.30(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)':
     dependencies:
       '@volar/language-core': 2.4.30
       vscode-languageserver-protocol: 3.18.7
       vscode-languageserver-textdocument: 1.0.16
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 6.0.3
+      typescript: typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
 
   '@volar/source-map@2.4.30': {}
 
-  '@volar/typescript@2.4.30(typescript@6.0.3)':
+  '@volar/typescript@2.4.30(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)':
     dependencies:
       '@volar/language-core': 2.4.30
-      '@volar/language-service': 2.4.30(typescript@6.0.3)
+      '@volar/language-service': 2.4.30(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
       path-browserify: 1.0.1
       vscode-uri: 3.2.0
     optionalDependencies:
-      typescript: 6.0.3
+      typescript: typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
 
-  '@vue-macros/common@3.1.4(vue@3.5.46(typescript@6.0.3))':
+  '@vue-macros/common@3.1.4(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))':
     dependencies:
       '@vue/compiler-sfc': 3.5.46
       ast-kit: 2.2.0
@@ -4192,7 +4251,7 @@ snapshots:
       magic-string-ast: 1.0.3
       unplugin-utils: 0.3.2
     optionalDependencies:
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
 
   '@vue/babel-helper-vue-transform-on@1.5.0': {}
 
@@ -4259,11 +4318,11 @@ snapshots:
     dependencies:
       '@vue/devtools-kit': 8.2.1
 
-  '@vue/devtools-core@8.2.1(vue@3.5.46(typescript@6.0.3))':
+  '@vue/devtools-core@8.2.1(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))':
     dependencies:
       '@vue/devtools-kit': 8.2.1
       '@vue/devtools-shared': 8.2.1
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
 
   '@vue/devtools-kit@8.2.1':
     dependencies:
@@ -4308,10 +4367,10 @@ snapshots:
 
   '@vue/shared@3.5.46': {}
 
-  '@vue/tsconfig@0.9.1(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))':
+  '@vue/tsconfig@0.9.1(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))':
     optionalDependencies:
-      typescript: 6.0.3
-      vue: 3.5.46(typescript@6.0.3)
+      typescript: typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
 
   abbrev@4.0.0:
     optional: true
@@ -5560,7 +5619,15 @@ snapshots:
       es-errors: 1.3.0
       is-typed-array: 1.1.15
 
-  typescript@6.0.3: {}
+  typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2:
+    optionalDependencies:
+      '@typescript-native-bridge/darwin-arm64': 6.0.3-tsgo.7.1.2.bridge.2
+      '@typescript-native-bridge/darwin-x64': 6.0.3-tsgo.7.1.2.bridge.2
+      '@typescript-native-bridge/linux-arm': 6.0.3-tsgo.7.1.2.bridge.2
+      '@typescript-native-bridge/linux-arm64': 6.0.3-tsgo.7.1.2.bridge.2
+      '@typescript-native-bridge/linux-x64': 6.0.3-tsgo.7.1.2.bridge.2
+      '@typescript-native-bridge/win32-arm64': 6.0.3-tsgo.7.1.2.bridge.2
+      '@typescript-native-bridge/win32-x64': 6.0.3-tsgo.7.1.2.bridge.2
 
   ufo@1.6.4: {}
 
@@ -5685,16 +5752,16 @@ snapshots:
       - ocache
       - srvx
 
-  vite-plugin-vue-devtools@8.2.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript@6.0.3)):
+  vite-plugin-vue-devtools@8.2.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)):
     dependencies:
-      '@vue/devtools-core': 8.2.1(vue@3.5.46(typescript@6.0.3))
+      '@vue/devtools-core': 8.2.1(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
       '@vue/devtools-kit': 8.2.1
       '@vue/devtools-shared': 8.2.1
       sirv: 3.0.2
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)
       vite-plugin-inspect: 11.4.1(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
       vite-plugin-vue-inspector: 6.0.0(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
     transitivePeerDependencies:
       - '@nuxt/kit'
       - supports-color
@@ -5742,17 +5809,17 @@ snapshots:
 
   vscode-uri@3.2.0: {}
 
-  vue-i18n@11.4.24(vue@3.5.46(typescript@6.0.3)):
+  vue-i18n@11.4.24(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)):
     dependencies:
       '@intlify/core-base': 11.4.24
       '@intlify/devtools-types': 11.4.24
       '@intlify/shared': 11.4.24
       '@vue/devtools-api': 6.6.4
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
 
-  vue-router@5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript@6.0.3)):
+  vue-router@5.5.3(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)):
     dependencies:
-      '@vue-macros/common': 3.1.4(vue@3.5.46(typescript@6.0.3))
+      '@vue-macros/common': 3.1.4(vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2))
       '@vue/devtools-api': 8.2.1
       ast-walker-scope: 0.10.0
       chokidar: 6.0.0
@@ -5768,7 +5835,7 @@ snapshots:
       tinyglobby: 0.2.17
       unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0))
       unplugin-utils: 0.3.2
-      vue: 3.5.46(typescript@6.0.3)
+      vue: 3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
     optionalDependencies:
       '@vue/compiler-sfc': 3.5.46
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(sass@2.3.0)
@@ -5783,13 +5850,13 @@ snapshots:
       - unloader
       - webpack
 
-  vue-tsc@3.3.14(typescript@6.0.3):
+  vue-tsc@3.3.14(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2):
     dependencies:
-      '@volar/typescript': 2.4.30(typescript@6.0.3)
+      '@volar/typescript': 2.4.30(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2)
       '@vue/language-core': 3.3.14
-      typescript: 6.0.3
+      typescript: typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
 
-  vue@3.5.46(typescript@6.0.3):
+  vue@3.5.46(typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2):
     dependencies:
       '@vue/compiler-dom': 3.5.46
       '@vue/compiler-sfc': 3.5.46
@@ -5797,7 +5864,7 @@ snapshots:
       '@vue/server-renderer': 3.5.46
       '@vue/shared': 3.5.46
     optionalDependencies:
-      typescript: 6.0.3
+      typescript: typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
 
   webpack-virtual-modules@0.6.2: {}
 

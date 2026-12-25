@@ -1,3 +1,5 @@
+overrides:
+  typescript: npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true

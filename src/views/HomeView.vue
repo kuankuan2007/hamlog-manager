@@ -71,9 +71,7 @@ function getDisplayedRecords(records: CommunicationLog[]): CommunicationLog[] {
   }));
 }
 
-const displayedCommunicationLogs = computed(() =>
-  getDisplayedRecords(communicationLogList.value)
-);
+const displayedCommunicationLogs = computed(() => getDisplayedRecords(communicationLogList.value));
 
 function toggleCallsignVisibility(): void {
   args.showCallsign = showCallsign.value ? 'false' : 'true';
@@ -117,10 +115,10 @@ async function exportCsv(): Promise<void> {
       record.qslSent ? '是' : '-',
       record.hasAddress ? '是' : '-',
     ]);
-    downloadCsv(
-      `communication-logs-${new Date().toISOString().slice(0, 10)}.csv`,
-      [headers, ...rows]
-    );
+    downloadCsv(`communication-logs-${new Date().toISOString().slice(0, 10)}.csv`, [
+      headers,
+      ...rows,
+    ]);
   } catch (error) {
     console.error('Error exporting communication logs:', error);
   } finally {

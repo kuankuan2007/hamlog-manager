@@ -10,21 +10,13 @@
 
     <section>
       <h2 v-url-hash-active="'qsl-send-records'">QSL 发件记录</h2>
-      <QslSendTable
-        v-if="qslSends.length"
-        :records="qslSends"
-        :link-callsign="true"
-      />
+      <QslSendTable v-if="qslSends.length" :records="qslSends" :link-callsign="true" />
       <p v-else-if="!loading">暂无 QSL 发件记录</p>
     </section>
 
     <section>
       <h2 v-url-hash-active="'qsl-receive-records'">QSL 收件记录</h2>
-      <QslReceiveTable
-        v-if="qslReceives.length"
-        :records="qslReceives"
-        :link-callsign="true"
-      />
+      <QslReceiveTable v-if="qslReceives.length" :records="qslReceives" :link-callsign="true" />
       <p v-else-if="!loading">暂无 QSL 收件记录</p>
     </section>
     <section>

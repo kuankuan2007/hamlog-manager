@@ -54,9 +54,7 @@
                 <div class="callsign-heading">
                   <strong class="callsign-data data-mono">{{ result.callsign }}</strong>
                   <span
-                    >{{
-                      logsByCallsign[result.callsign]?.length ?? result.logs.length
-                    }}
+                    >{{ logsByCallsign[result.callsign]?.length ?? result.logs.length }}
                     条记录</span
                   >
                 </div>

@@ -4,7 +4,7 @@
     :href="link"
     class="k-button"
     v-bind="$attrs"
-    :class="{disabled}"
+    :class="{ disabled }"
     @click="emit('click', $event)"
   >
     <slot />
@@ -14,7 +14,7 @@
     :type="type"
     class="k-button"
     v-bind="$attrs"
-    :class="{disabled:disabled}"
+    :class="{ disabled: disabled }"
     @click="emit('click', $event)"
   >
     <slot />

@@ -43,6 +43,7 @@ import type { QSLSend } from '@schema/qsl';
 import { broadcastEventCenter } from '@/scripts/broadcast';
 import { getCurrentTimeTagString } from '@util/time';
 import { DateTagField, getURLArgs, vUrlHashFocus } from '@/scripts/url';
+import router from '@/router';
 
 const args = getURLArgs({
   id: { type: 'number', integer: true, min: 1 },
@@ -78,6 +79,7 @@ async function submitForm() {
       callsign: updated.callsign,
     });
     alert('确认成功');
+    router.push(`/callsign/${encodeURIComponent(updated.callsign)}#qsl-send-id-${updated.id}`);
   } catch (error) {
     alert(`确认失败: ${error}`);
   } finally {
